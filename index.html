@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIUYAO-SKILL · 古筮六爻与外应协同公式化开源技能</title>
+  <meta name="description" content="基于《增删卜易》《古筮真诠》《外应预测学》蒸馏构建的开源六爻规则引擎、Agent Skill、双语论文展示页与原书在线阅读库。" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#hero" aria-label="LIUYAO-SKILL Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="#0d1016"/>
+          <rect x="8" y="8.5" width="16" height="2.4" rx="1.2" fill="#ffffff"/>
+          <rect x="8" y="14.8" width="6.5" height="2.4" rx="1.2" fill="#4f9cf9"/>
+          <rect x="17.5" y="14.8" width="6.5" height="2.4" rx="1.2" fill="#4f9cf9"/>
+          <rect x="8" y="21.1" width="16" height="2.4" rx="1.2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">LIUYAO-SKILL</span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary Navigation">
+        <a class="nav-link" href="#hero" data-i18n="nav.stage">交互排盘</a>
+        <a class="nav-link" href="#manifesto" data-i18n="nav.manifesto">核心思想</a>
+        <a class="nav-link" href="#modules" data-i18n="nav.modules">六爻与外应库</a>
+        <a class="nav-link" href="#architecture" data-i18n="nav.arch">推演架构</a>
+        <a class="nav-link" href="#books" data-i18n="nav.books">原书与在线阅读</a>
+        <a class="nav-link" href="#faq" data-i18n="nav.faq">常见问题</a>
+        <a class="nav-link" href="#contact" data-i18n="nav.install">安装与引用</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="zh">中</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a class="btn btn-dark btn-sm header-cta" href="reader.html" data-i18n="nav.reader">在线阅读器 ↗</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION + OBSIDIAN STAGE -->
+    <section class="hero-section" id="hero">
+      <canvas id="heroFieldCanvas" aria-hidden="true"></canvas>
+      <div class="container hero-inner">
+        <a class="announce-pill" href="https://github.com/zjin73/liuyao-skill" target="_blank" rel="noopener">
+          <span class="announce-badge">OPEN SOURCE</span>
+          <span data-i18n="hero.badge">OPEN-SOURCE PAPER &amp; SKILL · AGENTIC DIVINATION</span>
+        </a>
+
+        <h1 class="hero-title">
+          <span class="hero-line" data-i18n="hero.title1">让传统六爻公式化、规则化：</span>
+          <span class="hero-line hero-line-accent" data-i18n="hero.title2">从《增删卜易》《古筮真诠》到零误差 AI Skill</span>
+        </h1>
+
+        <p class="hero-sub" data-i18n="hero.sub">
+          整合清·野鹤《增删卜易（王虎应评释）》、朱辰彬《古筮真诠》上下册 57 章与刘文元《外应预测学》72 案例，将摇钱古筮蒸馏为“脚本确定性排盘 + 两层理论隔离 + 外应协同校验”的开源知识库与离线可执行技能。
+        </p>
+
+        <div class="paper-meta-line">
+          <span><strong>Repo:</strong> github.com/zjin73/liuyao-skill</span>
+          <span><strong>Corpus:</strong> 4 Classical PDFs · 13 Distilled Chapters · 72 Cases</span>
+          <span><strong>Engine:</strong> Pure Python 3 Stdlib (paipan.py)</span>
+          <span><strong>Docs:</strong> 中文 / English README</span>
+        </div>
+
+        <div class="hero-cta-row" style="margin-top: 28px;">
+          <a class="btn btn-dark" href="https://github.com/zjin73/liuyao-skill" target="_blank" rel="noopener" data-i18n="hero.btn.repo">GitHub 开源仓库 ↗</a>
+          <a class="btn btn-blue" href="reader.html" data-i18n="hero.btn.reader">在线阅读全部原书与知识库</a>
+          <a class="btn" href="#obsidianStage" data-i18n="hero.btn.stage">体验实时排盘引擎 ↓</a>
+        </div>
+
+        <!-- OBSIDIAN INTERACTIVE STAGE -->
+        <div class="obsidian-stage" id="obsidianStage">
+          <div class="obsidian-bar">
+            <div class="obsidian-bar-left">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="domain-tabs" role="tablist" aria-label="Case Preset Tabs">
+                <button type="button" class="domain-tab active" data-domain="primary">纯六爻 · 动变定性</button>
+                <button type="button" class="domain-tab" data-domain="secondary">特殊组合 · 反吟暗动</button>
+                <button type="button" class="domain-tab" data-domain="tertiary">六爻+外应 · 协同</button>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="mode-pill" role="group" aria-label="Theory Layer Switch">
+                <button type="button" class="mode-btn active" data-mode="mode-a" data-i18n="stage.mode.l1">吉凶层 · 极简集合</button>
+                <button type="button" class="mode-btn" data-mode="mode-b" data-i18n="stage.mode.l2">细节层 · 全量象意</button>
+              </div>
+              <button type="button" class="obs-btn" id="stageActionBtn" data-i18n="stage.btn.cast">随机起卦 Cast</button>
+              <button type="button" class="obs-btn" id="stageResetBtn" data-i18n="stage.btn.reset">复位示例</button>
+            </div>
+          </div>
+
+          <div class="stage-prompt-strip">
+            <span id="stagePromptText">模式A · 纯六爻求财：世爻妻财化进/化生校验，严格隔离吉凶极简层与细节全量层</span>
+            <code id="stagePromptCmd">python3 paipan.py --yaos 101O0X --month 卯 --day 甲子</code>
+          </div>
+
+          <div class="stage-canvas-wrap">
+            <canvas id="stageCanvas" aria-label="Interactive Six-Yao Hexagram Stage"></canvas>
+          </div>
+
+          <div class="obsidian-foot">
+            <div class="obs-legend">
+              <span class="leg-item"><i class="leg-line" style="background:#4f9cf9"></i><span data-i18n="stage.leg.1">月日 / 世应真脉</span></span>
+              <span class="leg-item"><i class="leg-line" style="background:#12b76a"></i><span data-i18n="stage.leg.2">动变生旺 / 进神</span></span>
+              <span class="leg-item"><i class="leg-line" style="background:#f79009"></i><span data-i18n="stage.leg.3">克损 / 反吟 / 细节六神</span></span>
+            </div>
+            <div class="obs-telemetry">
+              <div class="tele-cell">
+                <span class="tele-label" data-i18n="stage.tele.md">月建 / 日辰</span>
+                <span class="tele-val" id="teleMd">卯月 甲子日</span>
+              </div>
+              <div class="tele-cell">
+                <span class="tele-label" data-i18n="stage.tele.ben">本卦 (世/应)</span>
+                <span class="tele-val" id="teleBen">火水未济</span>
+              </div>
+              <div class="tele-cell">
+                <span class="tele-label" data-i18n="stage.tele.bian">变卦 / 状态</span>
+                <span class="tele-val" id="teleBian">变 风水涣</span>
+              </div>
+              <div class="tele-cell">
+                <span class="tele-label" data-i18n="stage.tele.layer">当前视图</span>
+                <span class="tele-val" id="teleMode">L1 吉凶极简定性</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO SECTION -->
+    <section class="manifesto-section" id="manifesto">
+      <div class="container">
+        <span class="kicker" data-i18n="man.kicker">CORE FORMALIZATION THESIS</span>
+        <p class="scroll-lit-text" id="scrollLitManifesto">
+          <span class="lit-seg active" data-i18n="man.seg1">传统人工解卦与大语言模型直接算卦最大的盲区，在于既容易心算排错纳甲世应，又常把“吉凶定性规则”与“细节象意符号”混为一谈。</span>
+          <span class="lit-seg" data-i18n="man.seg2">本仓库首次将《增删卜易》130 章、《古筮真诠》57 章与《外应预测学》72 个实占案例系统蒸馏为可计算的 IF-THEN 状态机：</span>
+          <span class="lit-seg" data-i18n="man.seg3">由零依赖 Python 脚本负责零误差排盘与旺衰边界计算，由严格隔离的两层法则负责吉凶定性与应期面收敛，</span>
+          <span class="lit-seg" data-i18n="man.seg4">并在必要时以现场外应进行双轨仲裁，既可单独运行纯六爻，也可一键完成古今结合的协同断卦。</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- SCROLLY KNOWLEDGE BASE MODULES -->
+    <section class="scrolly-section" id="modules">
+      <div class="container">
+        <div class="scrolly-header">
+          <div>
+            <span class="kicker" data-i18n="mod.kicker">DISTILLED KNOWLEDGE BASE · 六爻知识库 &amp; 知识库</span>
+            <h2 class="sec-title" data-i18n="mod.title">逐章蒸馏的知识库与公式化法则</h2>
+            <p class="sec-lead" data-i18n="mod.lead">
+              覆盖公式化装卦流水线、日月动变与冲合墓绝 Rule 0–3、卦意 12 模式与 24 条应期公式、古汉语术语对照、13 门类分门转换，以及外应 72 案例协同辞典。点击任意模块可直接弹出预览或在阅读器中打开全文。
+            </p>
+          </div>
+          <div class="filter-bar">
+            <div class="filter-pills" role="group" aria-label="Knowledge Base Filters">
+              <button type="button" class="filter-btn active" data-category="all">全部 (10)</button>
+              <button type="button" class="filter-btn" data-category="pipeline">公式流水线</button>
+              <button type="button" class="filter-btn" data-category="rules">推演法则库</button>
+              <button type="button" class="filter-btn" data-category="classical">古汉语与分门</button>
+              <button type="button" class="filter-btn" data-category="waiying">外应协同</button>
+            </div>
+            <input type="search" id="moduleSearch" class="search-pill" placeholder="搜索规则、术语或书目..." aria-label="Search modules" />
+          </div>
+        </div>
+
+        <div class="scrolly-layout">
+          <div class="scrolly-steps">
+
+            <!-- Module 00 -->
+            <article class="scrolly-step is-active"
+              data-category="pipeline"
+              data-stage-code="KB-00"
+              data-stage-title="00 总纲与古今体系对照"
+              data-stage-layer="Architecture Overview"
+              data-stage-desc="厘清清代《增删卜易（王虎应评释）》、现代《古筮真诠（上下册57章）》与《外应预测学（72案例）》之间的继承、修正与两层隔离公理。"
+              data-doc-path="六爻知识库/00_总纲与古今体系对照.md"
+              data-r1-label="COVERAGE"
+              data-r1-val="3 本六爻典籍 + 1 本外应"
+              data-r2-label="AXIOM"
+              data-r2-val="吉凶极简层 ⊥ 细节全量层">
+              <div class="step-meta">
+                <span class="step-num">01</span>
+                <span class="step-code">KB-00</span>
+                <span class="step-status is-active">六爻知识库</span>
+              </div>
+              <h3 class="step-title">总纲与古今体系对照：理层与象层的严格切分</h3>
+              <p class="step-tagline">回答“野鹤经典与现代真诠究竟哪里一致、哪里必须修正”，确立整个 Skill 的核心推理公理。</p>
+              <div class="step-detail-group">
+                <span class="step-detail-label">CORE DESIGN · 核心公理</span>
+                <p class="step-detail-text">确立**“吉凶定性层（月令+日令+主卦+变卦动爻）”**与**“应期细节层（全变卦+伏神+六神+星煞+长生+外应）”**的绝对隔离，消除传统断卦中“用神煞/六神强改吉凶”的根本谬误。</p>
+              </div>
+              <div class="step-specs">
+                <div class="step-spec-row"><span>文件位置</span><span>六爻知识库/00_总纲与古今体系对照.md</span></div>
+                <div class="step-spec-row"><span>整合范围</span><span>《增删卜易》130章 + 《古筮真诠》57章 + 《外应》72例</span></div>
+              </div>
+              <div class="step-actions">
+                <button type="button" class="btn btn-sm btn-dark" data-open-modal>快速预览全文</button>
+                <a class="btn btn-sm" href="reader.html?doc=六爻知识库%2F00_%E6%80%BB%E7%BA%B2%E4%B8%8E%E5%8F%A4%E4%BB%8A%E4%BD%93%E7%B3%BB%E5%AF%B9%E7%85%A7.md">阅读器打开 ↗</a>
+              </div>
+            </article>
+
+            <!-- Module 01 -->
+            <article class="scrolly-step"
+              data-category="pipeline"
+              data-stage-code="KB-01"
+              data-stage-title="01 公式化装卦与推演流水线"
+              data-stage-layer="Step 0–2 Pipeline"
+              data-stage-desc="将浑天甲子纳支、八宫世应寻宫、真假用神 5 大验证与 7 项现状对轨协议固化为可执行步骤与 paipan.py 确定性脚本。"
+              data-doc-path="六爻知识库/01_公式化装卦与推演流水线.md"
+              data-r1-label="SCRIPT"
+              data-r1-val="paipan.py 零误差底表"
+              data-r2-label="CALIBRATION"
+              data-r2-val="7项现实对轨 + 心念爻4步">
+              <div class="step-meta">
+                <span class="step-num">02</span>
+                <span class="step-code">KB-01</span>
+                <span class="step-status is-active">六爻知识库</span>
+              </div>
+              <h3 class="step-title">公式化装卦与推演流水线（Step 0 → Step 5）</h3>
+              <p class="step-tagline">把起卦、装卦、现状对轨、取用、卦种路由写进统一状态机，替代人为直觉跳跃。</p>
+              <div class="step-detail-group">
+                <span class="step-detail-label">KEY MECHANISM · 确定性计算</span>
+                <p class="step-detail-text">包含 8 种卦种路由（应期/现状/指导/心态/日令/月令/终身/连占卦）、取用优先级链、真用神 5 大判据，以及在事态与心态矛盾时定位**心念爻**的 4 步公式。</p>
+              </div>
+              <div class="step-specs">
+                <div class="step-spec-row"><span>文件位置</span><span>六爻知识库/01_公式化装卦与推演流水线.md</span></div>
+                <div class="step-spec-row"><span>配套脚本</span><span>.agents/skills/liuyao-prediction/scripts/paipan.py</span></div>
+              </div>
+              <div class="step-actions">
+                <button type="button" class="btn btn-sm btn-dark" data-open-modal>快速预览全文</button>
+                <a class="btn btn-sm" href="reader.html?doc=六爻知识库%2F01_%E5%85%AC%E5%BC%8F%E5%8C%96%E8%A3%85%E5%8D%A6%E4%B8%8E%E6%8E%A8%E6%BC%94%E6%B5%81%E6%B0%B4%E7%BA%BF.md">阅读器打开 ↗</a>
+              </div>
+            </article>
+
+            <!-- Module 02 -->
+            <article class="scrolly-step"
+              data-category="rules"
+              data-stage-code="KB-02"
+              data-stage-title="02 变化规律与推理法则库（上）"
+              data-stage-layer="Layer 1 · Inference Rules"
+              data-stage-desc="完整编码四时旺衰 4 级量化、无用动爻 Rule 0–3 过滤、生旺墓绝在吉凶层与细节层的两套完全不同用法、三合局与三绊破局。"
+              data-doc-path="六爻知识库/02_变化规律与推理法则库（上：日月动变与冲合墓绝）.md"
+              data-r1-label="FILTERING"
+              data-r1-val="Rule 0–3 无用动爻过滤"
+              data-r2-label="DYNAMICS"
+              data-r2-val="3吉局 vs 5凶局 · 冲合墓绝">
+              <div class="step-meta">
+                <span class="step-num">03</span>
+                <span class="step-code">KB-02</span>
+                <span class="step-status is-active">六爻知识库</span>
+              </div>
+              <h3 class="step-title">变化规律与推理法则库（上）：日月动变与冲合墓绝</h3>
+              <p class="step-tagline">解决六爻推理中最高频的“谁能作用谁、何时化废、何时暗动、墓绝如何区分吉凶与细节”难题。</p>
+              <div class="step-detail-group">
+                <span class="step-detail-label">IF-THEN MATRIX · 法则库</span>
+                <p class="step-detail-text">精确区分化进/化退（4 对吉凶真神 vs 7 对细节进退）、日冲暗动/日破边界、无用动爻升级的 5 个前提，以及三合局在动变层次中的最高优先级。</p>
+              </div>
+              <div class="step-specs">
+                <div class="step-spec-row"><span>文件位置</span><span>六爻知识库/02_变化规律与推理法则库（上：日月动变与冲合墓绝）.md</span></div>
+                <div class="step-spec-row"><span>核心产物</span><span>吉凶定性矩阵 + 复合连动优先级树</span></div>
+              </div>
+              <div class="step-actions">
+                <button type="button" class="btn btn-sm btn-dark" data-open-modal>快速预览全文</button>
+                <a class="btn btn-sm" href="reader.html?doc=六爻知识库%2F02_%E5%8F%98%E5%8C%96%E8%A7%84%E5%BE%8B%E4%B8%8E%E6%8E%A8%E7%90%86%E6%B3%95%E5%88%99%E5%BA%93%EF%BC%88%E4%B8%8A%EF%BC%9A%E6%97%A5%E6%9C%88%E5%8A%A8%E5%8F%98%E4%B8%8E%E5%86%B2%E5%90%88%E5%A2%93%E7%BB%9D%EF%BC%89.md">阅读器打开 ↗</a>
+              </div>
+            </article>
+
+            <!-- Module 03 -->
+            <article class="scrolly-step"
+              data-category="rules"
+              data-stage-code="KB-03"
+              data-stage-title="03 变化规律与推理法则库（下）"
+              data-stage-layer="Layer 2 · Intent & Ying-Qi"
+              data-stage-desc="提炼无明显生克时的卦意 12 模式、朱氏后天八卦卦反吟校正、太过 2 模板、灾卦 4 公式，以及 24 条卦态应期公式与 6 大筛选原则。"
+              data-doc-path="六爻知识库/03_变化规律与推理法则库（下：卦意、特殊卦型与进阶算法）.md"
+              data-r1-label="PATTERNS"
+              data-r1-val="卦意12模式 + 灾卦4公式"
+              data-r2-label="TIMING"
+              data-r2-val="24条应期公式 + 6筛选原则">
+              <div class="step-meta">
+                <span class="step-num">04</span>
+                <span class="step-code">KB-03</span>
+                <span class="step-status is-active">六爻知识库</span>
+              </div>
+              <h3 class="step-title">变化规律与推理法则库（下）：卦意、特殊卦型与 24 条应期公式</h3>
+              <p class="step-tagline">攻克下册《进阶篇》最难的形式化壁垒：卦意分析、伏反吟、独静独发、近远占差异与应期收敛。</p>
+              <div class="step-detail-group">
+                <span class="step-detail-label">ADVANCED ALGORITHMS · 进阶算法</span>
+                <p class="step-detail-text">贯彻**“吉断吉应、凶断凶应”**与**“盯面不盯点”**，根据短中长期尺度自动匹配时/日/月/年应期窗口，并校对重内轻外与近占/远占的 8 维权重反转。</p>
+              </div>
+              <div class="step-specs">
+                <div class="step-spec-row"><span>文件位置</span><span>六爻知识库/03_变化规律与推理法则库（下：卦意、特殊卦型与进阶算法）.md</span></div>
+                <div class="step-spec-row"><span>章节映射</span><span>《古筮真诠》第 36–57 章核心规则</span></div>
+              </div>
+              <div class="step-actions">
+                <button type="button" class="btn btn-sm btn-dark" data-open-modal>快速预览全文</button>
+                <a class="btn btn-sm" href="reader.html?doc=六爻知识库%2F03_%E5%8F%98%E5%8C%96%E8%A7%84%E5%BE%8B%E4%B8%8E%E6%8E%A8%E7%90%86%E6%B3%95%E5%88%99%E5%BA%93%EF%BC%88%E4%B8%8B%EF%BC%9A%E5%8D%A6%E6%84%8F%E3%80%81%E7%89%B9%E6%AE%8A%E5%8D%A6%E5%9E%8B%E4%B8%8E%E8%BF%9B%E9%98%B6%E7%AE%97%E6%B3%95%EF%BC%89.md">阅读器打开 ↗</a>
+              </div>
+            </article>
+
+            <!-- Module 04 -->
+            <article class="scrolly-step"
+              data-category="classical"
+              data-stage-code="KB-04"
+              data-stage-title="04 古汉语核心术语与规则分类精解"
+              data-stage-layer="Classical Glossary"
+              data-stage-desc="对野鹤古文断语进行逐词白话释义与规则映射，标明现代真诠的修正立场，消除古文误读导致的逻辑偏移。"
+              data-doc-path="六爻知识库/04_古汉语核心术语与规则分类精解.md"
+              data-r1-label="GLOSSARY"
+              data-r1-val="6大类古汉语核心术语"
+              data-r2-label="ALIGNMENT"
+              data-r2-val="古文条文 → 可计算谓词">
+              <div class="step-meta">
+                <span class="step-num">05</span>
+                <span class="step-code">KB-04</span>
+                <span class="step-status is-active">六爻知识库</span>
+              </div>
+              <h3 class="step-title">古汉语核心术语与规则分类精解</h3>
+              <p class="step-tagline">打通清代文言占例与当代结构化语义之间的鸿沟，如“独发/尽静”“散而不聚”“魂游鬼伏”。</p>
+              <div class="step-detail-group">
+                <span class="step-detail-label">SEMANTIC MAPPING · 术语解码</span>
+                <p class="step-detail-text">系统分类基础、日月状态、动静变爻、生旺墓绝、特殊卦象及趋避法门六大类文言术语，直接标注“可入吉凶层 / 仅入细节层 / 存在古今分歧”。</p>
+              </div>
+              <div class="step-specs">
+                <div class="step-spec-row"><span>文件位置</span><span>六爻知识库/04_古汉语核心术语与规则分类精解.md</span></div>
+                <div class="step-spec-row"><span>Skill 引用</span><span>references/classical_glossary.md</span></div>
+              </div>
+              <div class="step-actions">
+                <button type="button" class="btn btn-sm btn-dark" data-open-modal>快速预览全文</button>
+                <a class="btn btn-sm" href="reader.html?doc=六爻知识库%2F04_%E5%8F%A4%E6%B1%89%E8%AF%AD%E6%A0%B8%E5%BF%83%E6%9C%AF%E8%AF%AD%E4%B8%8E%E8%A7%84%E5%88%99%E5%88%86%E7%B1%BB%E7%B2%BE%E8%A7%A3.md">阅读器打开 ↗</a>
+              </div>
+            </article>
+
+            <!-- Module 05 -->
+            <article class="scrolly-step"
+              data-category="classical"
+              data-stage-code="KB-05"
+              data-stage-title="05《增删卜易》分门占断与古今转换"
+              data-stage-layer="13 Domain Matrix"
+              data-stage-desc="将野鹤全书 68–130 章涵盖的天时、身命、功名、求财、婚姻、疾病、出行、官讼、风水等 13 大门类转换为现代社会结构下的用神与断法。"
+              data-doc-path="六爻知识库/05_《增删卜易》分门占断与古今转换全解.md"
+              data-r1-label="DOMAINS"
+              data-r1-val="13 个传统与现代生活门类"
+              data-r2-label="MODERNIZATION"
+              data-r2-val="科举→考公职 · 奴仆→下属外包">
+              <div class="step-meta">
+                <span class="step-num">06</span>
+                <span class="step-code">KB-05</span>
+                <span class="step-status is-active">六爻知识库</span>
+              </div>
+              <h3 class="step-title">《增删卜易》13 门类分门占断与古今转换全解</h3>
+              <p class="step-tagline">给出每一门类的主用神、辅神、禁忌信号、细节取象及现代职场/投资/感情场景映射。</p>
+              <div class="step-detail-group">
+                <span class="step-detail-label">DOMAIN TRANSFER · 场景适配</span>
+                <p class="step-detail-text">避免死搬“鬼动无官不作”、“财福俱全必大发”等古典语境断语，逐项校正为可落地的现代决策检查表。</p>
+              </div>
+              <div class="step-specs">
+                <div class="step-spec-row"><span>文件位置</span><span>六爻知识库/05_《增删卜易》分门占断与古今转换全解.md</span></div>
+                <div class="step-spec-row"><span>Skill 引用</span><span>references/classified_divination.md</span></div>
+              </div>
+              <div class="step-actions">
+                <button type="button" class="btn btn-sm btn-dark" data-open-modal>快速预览全文</button>
+                <a class="btn btn-sm" href="reader.html?doc=六爻知识库%2F05_%E3%80%8A%E5%A2%9E%E5%88%A0%E5%8D%9C%E6%98%93%E3%80%8B%E5%88%86%E9%97%A8%E5%8D%A0%E6%96%AD%E4%B8%8E%E5%8F%A4%E4%BB%8A%E8%BD%AC%E6%8D%A2%E5%85%A8%E8%A7%A3.md">阅读器打开 ↗</a>
+              </div>
+            </article>
+
+            <!-- Module 06: Waiying Theory & Lexicon -->
+            <article class="scrolly-step"
+              data-category="waiying"
+              data-stage-code="WY-01"
+              data-stage-title="外应核心心法与万物类象辞典"
+              data-stage-layer="Synergy Track"
+              data-stage-desc="提炼刘文元《外应预测学》“理大于象、动静触发、年命与坐宫挂钩、中断不重摇”法则，并与六爻共同体用互证。"
+              data-doc-path="知识库/01_核心理论与心法体系.md"
+              data-r1-label="ROLE"
+              data-r1-val="辅助六爻决疑 + 无卦速断"
+              data-r2-label="LEXICON"
+              data-r2-val="声响/动作/器物/方位/文字">
+              <div class="step-meta">
+                <span class="step-num">07</span>
+                <span class="step-code">WY-01</span>
+                <span class="step-status is-active">知识库 · 外应</span>
+              </div>
+              <h3 class="step-title">外应协同体系：核心心法与万物类象辞典</h3>
+              <p class="step-tagline">外应不是独立于六爻之外的另一个 Skill，而是在现场扰动与两可决疑时协同发力的双轨模块。</p>
+              <div class="step-detail-group">
+                <span class="step-detail-label">SYNERGY PROTOCOL · 协同规则</span>
+                <p class="step-detail-text">包含摇卦遭强外应打断（如摔杯、突来电话）立即停摇、以问测者坐位八宫/年命地支与卦内六亲交叉对轨的标准化判定流程。</p>
+              </div>
+              <div class="step-specs">
+                <div class="step-spec-row"><span>知识库文档</span><span>知识库/00, 01, 02（共 3 册核心）</span></div>
+                <div class="step-spec-row"><span>Skill 协议</span><span>references/waiying_synergy.md</span></div>
+              </div>
+              <div class="step-actions">
+                <button type="button" class="btn btn-sm btn-dark" data-open-modal>快速预览理论</button>
+                <a class="btn btn-sm" href="reader.html?doc=知识库%2F02_%E4%B8%87%E7%89%A9%E7%B1%BB%E8%B1%A1%E4%B8%8E%E8%A7%84%E5%88%99%E8%BE%9E%E5%85%B8.md">查看类象辞典 ↗</a>
+              </div>
+            </article>
+
+            <!-- Module 07: Waiying 72 Cases -->
+            <article class="scrolly-step"
+              data-category="waiying"
+              data-stage-code="WY-72"
+              data-stage-title="《外应预测学》72 个实战案例详尽拆解"
+              data-stage-layer="Empirical 72 Cases"
+              data-stage-desc="按婚姻、求财、官运、疾病、失物、学业等主题完整拆解 72 例（01–24 / 25–48 / 49–72），每例给出时空背景、触发物象、推理链与应验。"
+              data-doc-path="知识库/03_72案例索引与主题分类.md"
+              data-r1-label="CORPUS"
+              data-r1-val="Case 01–72 零遗漏全索引"
+              data-r2-label="VERIFY"
+              data-r2-val="原文直引 + 规律可检索">
+              <div class="step-meta">
+                <span class="step-num">08</span>
+                <span class="step-code">WY-72</span>
+                <span class="step-status is-active">知识库 · 实占案例</span>
+              </div>
+              <h3 class="step-title">《外应预测学》72 案例主题索引与全量拆解</h3>
+              <p class="step-tagline">72 个真实问测现场案例均已结构化编目，支持按主题索引并跳转查看完整推演依据。</p>
+              <div class="step-detail-group">
+                <span class="step-detail-label">CASE BREAKDOWN · 案例拆解</span>
+                <p class="step-detail-text">全部拆分为 `03_72案例索引与主题分类.md` 及上（01–24）、中（25–48）、下（49–72）三卷详尽拆解，供 Agent 进行少样本类比（Few-Shot Analogy）与人工研读。</p>
+              </div>
+              <div class="step-specs">
+                <div class="step-spec-row"><span>索引与拆解</span><span>知识库/03–06（共 4 份文档）</span></div>
+                <div class="step-spec-row"><span>案例总量</span><span>72 Cases（100% 校验对应锚点）</span></div>
+              </div>
+              <div class="step-actions">
+                <button type="button" class="btn btn-sm btn-dark" data-open-modal>预览案例总索引</button>
+                <a class="btn btn-sm" href="reader.html?doc=知识库%2F04_72%E6%A1%88%E4%BE%8B%E8%AF%A6%E5%B0%BD%E6%8B%86%E8%A7%A3_%E4%B8%8A(01-24).md">进入案例阅读 ↗</a>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- STICKY PINNED STAGE -->
+          <div class="scrolly-stage-col">
+            <div class="pinned-stage">
+              <div class="pinned-stage-head">
+                <span class="pinned-stage-title" id="pinnedStageTitle">00 总纲与古今体系对照</span>
+                <span class="pinned-stage-layer" id="pinnedStageLayer">Architecture Overview</span>
+              </div>
+              <div class="pinned-chart-wrap" id="pinnedStageVisual"></div>
+              <div class="pinned-stage-foot">
+                <div class="asset-badges">
+                  <span class="asset-badge">Pure Python paipan.py</span>
+                  <span class="asset-badge">L1 ⊥ L2 Isolation</span>
+                  <span class="asset-badge">Markdown + PDF</span>
+                </div>
+                <a id="pinnedReaderBtn" class="btn btn-sm btn-blue" href="reader.html">在阅读器中精读全文 ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE & DOMAIN TABS -->
+    <section class="section section-soft" id="architecture">
+      <div class="container">
+        <span class="kicker" data-i18n="arch.kicker">ARCHITECTURE &amp; CLASSIFICATION</span>
+        <h2 class="sec-title" data-i18n="arch.title">从摇卦输入到结构化断语的四层推演流水线</h2>
+        <p class="sec-lead" data-i18n="arch.lead">
+          严格执行“第 0 步模式路由 → 第 1 步脚本排盘 → 第 2 步现实对轨 → 第 3–5 步两层隔离推演与应期面锁定”，杜绝直觉跳跃与用神混淆。
+        </p>
+
+        <div class="arch-stage">
+          <div class="arch-svg-wrap">
+            <svg viewBox="0 0 1040 210" width="100%" style="min-width: 760px; display: block;" role="img" aria-label="LIUYAO-SKILL Four Layer Inference Architecture">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a73e8"/>
+                </marker>
+              </defs>
+              <!-- Layer 0 -->
+              <rect x="12" y="24" width="224" height="156" rx="16" fill="#f6f7f9" stroke="#d0d5dd"/>
+              <text x="28" y="52" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1a73e8">STEP 0 · ROUTER</text>
+              <text x="28" y="78" font-family="sans-serif" font-size="16" font-weight="700" fill="#0f1218">输入与运行模式识别</text>
+              <text x="28" y="106" font-family="sans-serif" font-size="12" fill="#475467">• 模式 A：纯六爻独立占断</text>
+              <text x="28" y="128" font-family="sans-serif" font-size="12" fill="#475467">• 模式 B：六爻 + 外应协同</text>
+              <text x="28" y="150" font-family="sans-serif" font-size="12" fill="#475467">• 模式 C：打断/纯外应速断</text>
+
+              <line x1="236" y1="102" x2="274" y2="102" stroke="#1a73e8" stroke-width="2" marker-end="url(#arrow)"/>
+
+              <!-- Layer 1 -->
+              <rect x="278" y="24" width="228" height="156" rx="16" fill="#0d1016" stroke="#242b38"/>
+              <text x="294" y="52" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#4f9cf9">STEP 1 · DETERMINISTIC</text>
+              <text x="294" y="78" font-family="sans-serif" font-size="16" font-weight="700" fill="#ffffff">paipan.py 零误差排盘</text>
+              <text x="294" y="106" font-family="sans-serif" font-size="12" fill="#a4acb9">• 八宫世应 / 浑天甲子纳支</text>
+              <text x="294" y="128" font-family="sans-serif" font-size="12" fill="#a4acb9">• 伏神 / 旬空 / 月破 / 暗动</text>
+              <text x="294" y="150" font-family="sans-serif" font-size="12" fill="#a4acb9">• 进退 / 反伏吟 / 三合 / 灾卦</text>
+
+              <line x1="506" y1="102" x2="544" y2="102" stroke="#1a73e8" stroke-width="2" marker-end="url(#arrow)"/>
+
+              <!-- Layer 2 -->
+              <rect x="548" y="24" width="228" height="156" rx="16" fill="#eef4ff" stroke="#1a73e8"/>
+              <text x="564" y="52" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1a73e8">STEP 2–4 · ISOLATION</text>
+              <text x="564" y="78" font-family="sans-serif" font-size="16" font-weight="700" fill="#0f1218">现实对轨与 L1 过滤</text>
+              <text x="564" y="106" font-family="sans-serif" font-size="12" fill="#0f1218">• 7 项现状对轨 + 真用神校验</text>
+              <text x="564" y="128" font-family="sans-serif" font-size="12" fill="#0f1218">• Rule 0–3 过滤无用动爻</text>
+              <text x="564" y="150" font-family="sans-serif" font-size="12" fill="#0f1218">• 禁用六神/星煞篡改吉凶</text>
+
+              <line x1="776" y1="102" x2="814" y2="102" stroke="#1a73e8" stroke-width="2" marker-end="url(#arrow)"/>
+
+              <!-- Layer 3 -->
+              <rect x="818" y="24" width="210" height="156" rx="16" fill="#f6f7f9" stroke="#d0d5dd"/>
+              <text x="834" y="52" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#12b76a">STEP 5 · SYNTHESIS</text>
+              <text x="834" y="78" font-family="sans-serif" font-size="16" font-weight="700" fill="#0f1218">应期面与象层解构</text>
+              <text x="834" y="106" font-family="sans-serif" font-size="12" fill="#475467">• 吉断吉应 / 凶断凶应</text>
+              <text x="834" y="128" font-family="sans-serif" font-size="12" fill="#475467">• 24 应期公式锁定连续时段</text>
+              <text x="834" y="150" font-family="sans-serif" font-size="12" fill="#475467">• 六神 / 外应方位辅助建议</text>
+            </svg>
+          </div>
+
+          <div class="comm-grid">
+            <div class="comm-step">
+              <span class="comm-step-num">STAGE 01</span>
+              <h4>确定性脚本排盘（零心算幻觉）</h4>
+              <p>无论大模型能力多强，徒手装六十甲子、八宫世应与伏神都极易错行。脚本层把全部组合数学固定下来。</p>
+              <ul>
+                <li>支持 `101O0X` / `单拆重交` 多种格式</li>
+                <li>输出完整 JSON 与人类可读对照底表</li>
+                <li>自动预警三合局缺一待用与灾卦信号</li>
+              </ul>
+            </div>
+            <div class="comm-step">
+              <span class="comm-step-num">STAGE 02</span>
+              <h4>两层严格隔离的推理引擎</h4>
+              <p>先在吉凶极简层定性（仅月、日、主卦、变卦动爻），定局后再打开全量细节层提取人物、位置与时空窗口。</p>
+              <ul>
+                <li>杜绝月墓/日休囚/三刑混入吉凶定性</li>
+                <li>Rule 0–3 自动剔除回头克与真化破绝</li>
+                <li>无生克时切入 12 种卦意推演模板</li>
+              </ul>
+            </div>
+            <div class="comm-step">
+              <span class="comm-step-num">STAGE 03</span>
+              <h4>外应协同仲裁与分门细断</h4>
+              <p>当纯六爻在双用神、连占或打断摇卦处出现两可时，切入外应“理大于象、年命与方位挂钩”一锤定音。</p>
+              <ul>
+                <li>支持 13 个古今对应分类占断门类</li>
+                <li>融合刘文元 72 例实战现场触发法则</li>
+                <li>按“就事论事”法则给出可执行趋避建议</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- DOMAIN SPOTLIGHT TABS -->
+        <div class="industry-tabs" role="tablist" aria-label="Corpus & Skill Highlights">
+          <button type="button" class="industry-tab active" data-industry="gushi">《古筮真诠》57 章</button>
+          <button type="button" class="industry-tab" data-industry="zengshan">《增删卜易》130 章</button>
+          <button type="button" class="industry-tab" data-industry="waiying">《外应预测学》72 例</button>
+          <button type="button" class="industry-tab" data-industry="skill">离线 Agent Skill</button>
+        </div>
+
+        <div class="industry-stage">
+          <div class="industry-panel active" data-industry="gushi">
+            <div>
+              <span class="ind-kicker">ZHU CHENBIN · VOL 1 &amp; VOL 2</span>
+              <h3 class="ind-title">上下册 57 章构建现代古筮公式体系</h3>
+              <p class="ind-desc">把朱辰彬先生数十年实战总结出的“吉凶层面 vs 细节层面”两分法、“7 项现状对轨”、“无用动爻 5 大升级”、“心念爻 4 步定位”和《进阶篇》的“卦意 12 模式与 24 条应期公式”逐条形式化。</p>
+              <ul class="ind-points">
+                <li><strong>后天八卦反吟校正：</strong>按第 37 章实证以震兑、坎离、乾巽、艮坤对冲识别真卦反吟。</li>
+                <li><strong>近占与远占 8 维反转：</strong>自动区分短占取日破/旬空实效，与长占重月令大势的权重切换。</li>
+                <li><strong>盯面不盯点：</strong>依应众、应早、应邻、应动原则给出连续 2–3 个大概率应期窗口。</li>
+              </ul>
+            </div>
+            <div class="ind-spec-card">
+              <div class="ind-spec-head">CORPUS METRICS · 《古筮真诠》</div>
+              <div class="ind-spec-row"><span>上册原书</span><span>906 页（第 1–40 章）</span></div>
+              <div class="ind-spec-row"><span>下册进阶篇</span><span>165 页（第 41–57 章）</span></div>
+              <div class="ind-spec-row"><span>蒸馏核心法则</span><span>Rule 0–3 · 12 卦意 · 24 应期</span></div>
+              <div class="ind-spec-row"><span>在线阅读入口</span><span><a href="reader.html?pdf=book%2F%E4%B8%8A%E5%86%8C%3D%E3%80%8A%E5%8F%A4%E7%AD%AE%E7%9C%9F%E8%AF%A0%E3%80%8B%E6%9C%B1%E8%BE%B0%E5%BD%AC.pdf" style="color:var(--blue)">打开《古筮真诠》PDF ↗</a></span></div>
+            </div>
+          </div>
+
+          <div class="industry-panel" data-industry="zengshan">
+            <div>
+              <span class="ind-kicker">YEHE ELDER · WANG HUYING COMMENTARY</span>
+              <h3 class="ind-title">清代古筮宝典 130 章分门与古汉语转换</h3>
+              <p class="ind-desc">逐卷提取清·野鹤《增删卜易（王虎应评释）》第 1–130 章精华，既保留“用神多现、元神忌神仇神、飞伏神、反伏吟、随鬼入墓”等原典断诀，又针对古代礼制词汇完成了现代语义映射。</p>
+              <ul class="ind-points">
+                <li><strong>13 大门类闭环：</strong>覆盖天时、身命、求名、求财、婚姻、疾病、出行、行人、官讼、风水家宅、失物、胎产与终身卦。</li>
+                <li><strong>古文避坑清单：</strong>逐条标注哪些清代口诀在现代真诠实证中被修正（如月建不再直接作墓论、非纯六冲之“无妄/大壮”判别）。</li>
+                <li><strong>现代职场/投资转译：</strong>将“功名/朝觐/奴仆”精确转译为“晋升/考公/下属外包”。</li>
+              </ul>
+            </div>
+            <div class="ind-spec-card">
+              <div class="ind-spec-head">CORPUS METRICS · 《增删卜易》</div>
+              <div class="ind-spec-row"><span>原书规模</span><span>232 页 · 130 章全集</span></div>
+              <div class="ind-spec-row"><span>蒸馏文件</span><span>KB-04 术语表 + KB-05 13门类</span></div>
+              <div class="ind-spec-row"><span>核心价值</span><span>古典原典实证与分门用神表</span></div>
+              <div class="ind-spec-row"><span>在线阅读入口</span><span><a href="reader.html?pdf=book%2F%E5%A2%9E%20%E5%88%A0%20%E5%8D%9C%20%E6%98%93%EF%BC%88%E7%8E%8B%E8%99%8E%E5%BA%94%EF%BC%89.pdf" style="color:var(--blue)">打开《增删卜易》PDF ↗</a></span></div>
+            </div>
+          </div>
+
+          <div class="industry-panel" data-industry="waiying">
+            <div>
+              <span class="ind-kicker">LIU WENYUAN · 72 EMPIRICAL CASES</span>
+              <h3 class="ind-title">外应协同：双轨互证与打断即断</h3>
+              <p class="ind-desc">外应并非取代六爻，而是在摇卦与问测时与六爻协同工作：平时提供细节方位与人象补充；遇强外应打断摇卦时直接停摇定局；无卦时亦可按 6 步外应协议速断。</p>
+              <ul class="ind-points">
+                <li><strong>三大铁律：</strong>理大于象（不违物理常识）、不动不占与有动方应、求测者年命与坐宫方位挂钩。</li>
+                <li><strong>72 案例全量拆解：</strong>涵盖案例 01–72 的完整上下文、触发物象与最终应验记录，按主题归类检索。</li>
+                <li><strong>统一单技能路由：</strong>无需加载两个冲突技能，一个 `liuyao-prediction` 自动识别模式 A/B/C。</li>
+              </ul>
+            </div>
+            <div class="ind-spec-card">
+              <div class="ind-spec-head">CORPUS METRICS · 《外应预测学》</div>
+              <div class="ind-spec-row"><span>原书规模</span><span>229 页 · 72 实战案例</span></div>
+              <div class="ind-spec-row"><span>知识库文件</span><span>知识库/00–06（7 份文档）</span></div>
+              <div class="ind-spec-row"><span>运行定位</span><span>模式 B 六爻协同 / 模式 C 速断</span></div>
+              <div class="ind-spec-row"><span>在线阅读入口</span><span><a href="reader.html?pdf=book%2F%E5%88%98%E6%96%87%E5%85%83%20%E5%A4%96%E5%BA%94%E9%A2%84%E6%B5%8B%E5%AD%A6%20%E5%A4%96%E5%BA%94%E8%AE%B2%E8%AF%BE%E6%95%B4%E7%90%86_72%E4%B8%AA%E6%A1%88%E4%BE%8Bce.pdf" style="color:var(--blue)">打开《外应预测学》PDF ↗</a></span></div>
+            </div>
+          </div>
+
+          <div class="industry-panel" data-industry="skill">
+            <div>
+              <span class="ind-kicker">AGENT SKILL · ZERO EXTERNAL DEPS</span>
+              <h3 class="ind-title">开箱即用、可完全离线执行的工程级 Skill</h3>
+              <p class="ind-desc">`.agents/skills/liuyao-prediction/` 仅由标准 Markdown 规范、6 份按需加载的精简参考文献与一个仅依赖 Python 3 标准库的 `paipan.py` 构成，可直接在 Antigravity、Claude Code、Codex 或终端中离线运行。</p>
+              <ul class="ind-points">
+                <li><strong>轻量化上下文：</strong>仅在进入对应推理阶段时加载 `references/`，不撑爆上下文窗口。</li>
+                <li><strong>JSON + 表格双输出：</strong>支持 `python3 paipan.py ... --json` 对接任何自动化评估脚本或后端服务。</li>
+                <li><strong>独立 Pages 零冲突：</strong>部署在 `zjin73.github.io/liuyao-skill/`，不触碰个人主页根仓库。</li>
+              </ul>
+            </div>
+            <div class="ind-spec-card">
+              <div class="ind-spec-head">SKILL PACKAGE LAYOUT</div>
+              <div class="ind-spec-row"><span>入口规范</span><span>.agents/skills/liuyao-prediction/SKILL.md</span></div>
+              <div class="ind-spec-row"><span>排盘核心</span><span>scripts/paipan.py (612 行 Python)</span></div>
+              <div class="ind-spec-row"><span>规则参考</span><span>references/*.md (6 份精简手册)</span></div>
+              <div class="ind-spec-row"><span>依赖要求</span><span>Python ≥ 3.8（无第三方包）</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMPARISON TABLE -->
+        <div class="cmp-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>能力维度 / Capability</th>
+                <th>普通大模型直接算卦</th>
+                <th>传统手工查书断卦</th>
+                <th class="ha-col">LIUYAO-SKILL 统一引擎</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>八宫世应 / 纳甲 / 伏神 / 旬空</td>
+                <td>易发生位置错位与五行算错</td>
+                <td>依赖记忆或人工翻万年历查表</td>
+                <td class="ha-col">paipan.py 100% 确定性零误差计算</td>
+              </tr>
+              <tr>
+                <td>吉凶定性层 vs 细节象意层</td>
+                <td>极易混用六神/星煞推翻生克结论</td>
+                <td>需长期经验才能保持不串层</td>
+                <td class="ha-col">Step 3 强制物理隔离，禁止跨层污染</td>
+              </tr>
+              <tr>
+                <td>古汉语断语与现代场景迁移</td>
+                <td>字面直译，易套用清代官场逻辑</td>
+                <td>《增删》《真诠》分歧点难以统一</td>
+                <td class="ha-col">内置古今对照表 + 13 门类现代转换矩阵</td>
+              </tr>
+              <tr>
+                <td>外应现场信息处理</td>
+                <td>通常忽略或各自为政产生冲突</td>
+                <td>临场捕捉易受主观焦虑干扰</td>
+                <td class="ha-col">统一模式 A/B/C 路由，双轨校验且有度</td>
+              </tr>
+              <tr>
+                <td>知识溯源与原书阅读</td>
+                <td>黑盒生成，无法核对原始章节</td>
+                <td>四本 PDF 分散且检索成本高</td>
+                <td class="ha-col">每条规则均标注章号，网页直接精读原书 PDF</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN BOOKS & ONLINE READER LIBRARY -->
+    <section class="section" id="books">
+      <div class="container">
+        <span class="kicker" data-i18n="books.kicker">OPEN BOOKS &amp; ONLINE READING</span>
+        <h2 class="sec-title" data-i18n="books.title">四部核心原书全本开放与双重在线阅读</h2>
+        <p class="sec-lead" data-i18n="books.lead">
+          本项目开放《古筮真诠》（上下册）、《增删卜易（王虎应）》与《外应预测学（72案例）》原书 PDF 及全部 Markdown 蒸馏章节。支持点击即开浏览器内嵌在线阅读，无需下载专用工具。
+        </p>
+
+        <div class="books-grid">
+          <article class="book-card">
+            <div>
+              <div class="book-card-head">
+                <span class="book-badge">BOOK 01 · PDF 906P</span>
+                <span class="book-meta">14.8 MB · 第 1–40 章</span>
+              </div>
+              <h3 style="margin-top: 14px;">《古筮真诠》（上册）· 朱辰彬</h3>
+              <p>现代古筮体系基石之作，确立吉凶与细节双层架构、日月生旺墓绝真义、静卦三步曲、六冲六合与进退神实证规则。</p>
+            </div>
+            <div class="book-actions">
+              <a class="btn btn-dark btn-sm" href="reader.html?pdf=book%2F%E4%B8%8A%E5%86%8C%3D%E3%80%8A%E5%8F%A4%E7%AD%AE%E7%9C%9F%E8%AF%A0%E3%80%8B%E6%9C%B1%E8%BE%B0%E5%BD%AC.pdf">在线阅读原书 PDF ↗</a>
+              <a class="btn btn-sm" href="reader.html?doc=六爻知识库%2F02_%E5%8F%98%E5%8C%96%E8%A7%84%E5%BE%8B%E4%B8%8E%E6%8E%A8%E7%90%86%E6%B3%95%E5%88%99%E5%BA%93%EF%BC%88%E4%B8%8A%EF%BC%9A%E6%97%A5%E6%9C%88%E5%8A%A8%E5%8F%98%E4%B8%8E%E5%86%B2%E5%90%88%E5%A2%93%E7%BB%9D%EF%BC%89.md">对应蒸馏法则库</a>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-card-head">
+                <span class="book-badge">BOOK 02 · PDF 165P</span>
+                <span class="book-meta">2.1 MB · 第 41–57 章</span>
+              </div>
+              <h3 style="margin-top: 14px;">《古筮真诠》下册进阶篇 · 朱辰彬</h3>
+              <p>深入拆解连占与特殊时效卦、心念爻定位、卦意 12 种无生克分析模式、灾卦 4 公式及 24 条应期公式全套算法。</p>
+            </div>
+            <div class="book-actions">
+              <a class="btn btn-dark btn-sm" href="reader.html?pdf=book%2F%E4%B8%8B%E5%86%8C%3D%E6%9C%B1%E8%BE%B0%E5%BD%AC%E4%B8%AD%E5%9B%BD%E6%91%87%E9%92%B1%E5%8F%A4%E5%8D%9C%E8%AE%B2%E4%B9%89%E8%BF%9B%E9%98%B6%E7%AF%87%E5%AE%8C%E6%95%B4%E7%89%88-%E5%BE%97%E6%9D%A5%E4%B8%8D%E6%98%93%2C%E8%B0%A8%E6%85%8E%E5%88%86%E5%8F%91.pdf">在线阅读原书 PDF ↗</a>
+              <a class="btn btn-sm" href="reader.html?doc=六爻知识库%2F03_%E5%8F%98%E5%8C%96%E8%A7%84%E5%BE%8B%E4%B8%8E%E6%8E%A8%E7%90%86%E6%B3%95%E5%88%99%E5%BA%93%EF%BC%88%E4%B8%8B%EF%BC%9A%E5%8D%A6%E6%84%8F%E3%80%81%E7%89%B9%E6%AE%8A%E5%8D%A6%E5%9E%8B%E4%B8%8E%E8%BF%9B%E9%98%B6%E7%AE%97%E6%B3%95%EF%BC%89.md">对应进阶算法库</a>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-card-head">
+                <span class="book-badge">BOOK 03 · PDF 232P</span>
+                <span class="book-meta">1.4 MB · 130 章全集</span>
+              </div>
+              <h3 style="margin-top: 14px;">《增删卜易》（清·野鹤 / 王虎应评释）</h3>
+              <p>明清六爻集大成典籍，涵盖基础理法与分门 13 大占断宝典，经王虎应现代评点校注，适合与现代真诠互相印证。</p>
+            </div>
+            <div class="book-actions">
+              <a class="btn btn-dark btn-sm" href="reader.html?pdf=book%2F%E5%A2%9E%20%E5%88%A0%20%E5%8D%9C%20%E6%98%93%EF%BC%88%E7%8E%8B%E8%99%8E%E5%BA%94%EF%BC%89.pdf">在线阅读原书 PDF ↗</a>
+              <a class="btn btn-sm" href="reader.html?doc=六爻知识库%2F05_%E3%80%8A%E5%A2%9E%E5%88%A0%E5%8D%9C%E6%98%93%E3%80%8B%E5%88%86%E9%97%A8%E5%8D%A0%E6%96%AD%E4%B8%8E%E5%8F%A4%E4%BB%8A%E8%BD%AC%E6%8D%A2%E5%85%A8%E8%A7%A3.md">对应分门转换全解</a>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-card-head">
+                <span class="book-badge">BOOK 04 · PDF 229P</span>
+                <span class="book-meta">2.1 MB · 72 个现场案例</span>
+              </div>
+              <h3 style="margin-top: 14px;">《外应预测学》（刘文元讲课整理）</h3>
+              <p>系统讲授外应如何与六爻/现场问测协同工作，包含万物类象法则与 72 个真实完整的外应预测实占复盘。</p>
+            </div>
+            <div class="book-actions">
+              <a class="btn btn-dark btn-sm" href="reader.html?pdf=book%2F%E5%88%98%E6%96%87%E5%85%83%20%E5%A4%96%E5%BA%94%E9%A2%84%E6%B5%8B%E5%AD%A6%20%E5%A4%96%E5%BA%94%E8%AE%B2%E8%AF%BE%E6%95%B4%E7%90%86_72%E4%B8%AA%E6%A1%88%E4%BE%8Bce.pdf">在线阅读原书 PDF ↗</a>
+              <a class="btn btn-sm" href="reader.html?doc=知识库%2F03_72%E6%A1%88%E4%BE%8B%E7%B4%A2%E5%BC%95%E4%B8%8E%E4%B8%BB%E9%A2%98%E5%88%86%E7%B1%BB.md">对应 72 案例索引</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DUAL TRACK + QUICKSTART + FAQ + CONTACT -->
+    <section class="section section-soft" id="faq">
+      <div class="container">
+        <div class="dual-grid">
+          <div class="dual-card">
+            <span class="kicker" style="margin-bottom:0">TRACK A · RESEARCHERS &amp; LEARNERS</span>
+            <h3>像读论文与讲义一样在线研读</h3>
+            <p>所有四本 PDF 原书与 13 篇蒸馏知识库、72 个外应案例拆解均已在阅读器中建立目录树，支持交叉引用跳转与离线本地浏览。</p>
+            <div class="dual-actions">
+              <a class="btn btn-dark" href="reader.html">打开全库在线阅读器 ↗</a>
+              <a class="btn" href="reader.html?doc=六爻知识库%2F00_%E6%80%BB%E7%BA%B2%E4%B8%8E%E5%8F%A4%E4%BB%8A%E4%BD%93%E7%B3%BB%E5%AF%B9%E7%85%A7.md">从总纲开始读</a>
+            </div>
+          </div>
+
+          <div class="dual-card dark">
+            <span class="kicker" style="margin-bottom:0; color:#4f9cf9;">TRACK B · AGENT DEVELOPERS</span>
+            <h3>一键克隆或挂载为 AI Agent Skill</h3>
+            <p>把 `.agents/skills/liuyao-prediction/` 复制到任意工作区或全局技能目录，无需 GPU 或联网 API，本地 Python 3 即可执行排盘。</p>
+            <div class="code-block-box" style="margin-top:4px;">git clone https://github.com/zjin73/liuyao-skill.git
+cd liuyao-skill
+python3 .agents/skills/liuyao-prediction/scripts/paipan.py --yaos 101O0X --month 卯 --day 甲子</div>
+            <div class="dual-actions">
+              <button type="button" class="btn btn-blue" data-copy-btn data-copy-value="git clone https://github.com/zjin73/liuyao-skill.git">复制 Clone 命令</button>
+              <a class="btn" style="background:transparent;color:#fff;border-color:#4b5a76;" href="reader.html?doc=.agents%2Fskills%2Fliuyao-prediction%2FSKILL.md">查看 SKILL.md</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 84px;">
+          <span class="kicker" data-i18n="faq.kicker">FREQUENTLY ASKED QUESTIONS</span>
+          <h2 class="sec-title" data-i18n="faq.title">关于规则形式化、外应协同与部署的常见疑问</h2>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>1. 这个项目只是一个知识库，还是一个真正可执行的 Agent Skill？可以离线运行吗？</summary>
+              <div class="faq-body">
+                它是一个**工程化可执行的统一 Agent Skill（`.agents/skills/liuyao-prediction/`）**，同时附带完整蒸馏知识库与网页阅读器。排盘引擎 `scripts/paipan.py` 仅使用 Python 3 标准库，**完全不依赖外网 API 或第三方 Python 包**；只要本地接入任意支持 Skill 的大模型客户端（如 Antigravity、Claude Code、Codex）或本地开源模型，即可全流程离线排盘与解卦。
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>2. 外应和六爻是两个独立 Skill 吗？我只用纯六爻占卜可以吗？</summary>
+              <div class="faq-body">
+                **并非两个割裂的 Skill，而是整合在同一个统一技能内。** 默认模式 A 即为**纯六爻**（严格按照《增删卜易》《古筮真诠》推进第 1–5 步，不强制引入外应）；当你在起卦或问测时额外提供了现场异动、来电中断、方位坐宫等情况，系统会自动切入模式 B 进行六爻 + 外应协同校验；若摇卦半途被强外应打断或无卦速断，则切入模式 C。
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>3. 为什么一定要强制脚本排盘，并且把“吉凶定性层”和“细节象意层”隔离？</summary>
+              <div class="faq-body">
+                在实际测试中，LLM 直接心算六十四卦归宫、安世应与纳干支的错误率很高；而更大问题是模型会把“六神（青龙白虎）、十二长生、神煞、变卦静爻”直接当成吉凶生克依据，违背《古筮真诠》“吉凶极简集合”核心原则。先用 `paipan.py` 算准底表，再用两层物理隔离约束推理边界，就能把推理稳定在传统明清—现代实战公理体系内。
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>4. 开源仓库与展示页托管在 GitHub Pages 后，会影响我已有的 zjin73.github.io 主站吗？</summary>
+              <div class="faq-body">
+                **完全不会。** GitHub Pages 中，用户根站点固定来自 `zjin73/zjin73.github.io` 仓库（访问路径 `https://zjin73.github.io/`），而独立的项目仓库 `zjin73/liuyao-skill` 开启 Pages 后只发布在子路径 **`https://zjin73.github.io/liuyao-skill/`**。本网站所有资源链接（包括 `reader.html`、CSS/JS、`book/*.pdf` 与 Markdown 路径）全部采用纯相对路径，互不干扰。
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- CITATION & REPOSITORY CONTACT -->
+        <div class="contact-row" id="contact">
+          <div class="contact-box">
+            <span class="kicker" style="margin-bottom:0">GITHUB &amp; ONLINE SITE</span>
+            <h3 style="margin:0;">开源仓库与在线展示页地址</h3>
+            <span class="contact-val">https://github.com/zjin73/liuyao-skill</span>
+            <span class="contact-val" style="font-size:0.9rem;color:var(--ink-2);">https://zjin73.github.io/liuyao-skill/</span>
+            <div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-dark" id="copyContactBtn" data-copy-value="https://github.com/zjin73/liuyao-skill">复制仓库地址</button>
+              <a class="btn btn-sm" href="README.md" target="_blank">查看 README (EN)</a>
+              <a class="btn btn-sm" href="README.zh-CN.md" target="_blank">查看中文 README</a>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <span class="kicker" style="margin-bottom:0">CITATION · BIBTEX</span>
+            <h3 style="margin:0;">学术与工程引用格式</h3>
+            <div class="code-block-box" style="font-size:0.75rem;padding:12px 14px;">@misc{liuyao_skill_2026,
+  title  = {liuyao-skill: Formalizing Classical Six-Yao Divination &amp; Waiying Synergy as an Agent Skill},
+  author = {zjin73},
+  year   = {2026},
+  url    = {https://github.com/zjin73/liuyao-skill}
+}</div>
+            <button type="button" class="btn btn-sm" data-copy-btn data-copy-value="@misc{liuyao_skill_2026, title={liuyao-skill: Formalizing Classical Six-Yao Divination and Waiying Synergy as an Agent Skill}, author={zjin73}, year={2026}, url={https://github.com/zjin73/liuyao-skill}}">复制 BibTeX</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <h4>LIUYAO-SKILL PROJECT</h4>
+          <p style="margin:0;color:var(--ink-2);font-size:0.9rem;max-width:360px;">
+            基于《增删卜易》《古筮真诠》《外应预测学》构建的零误差六爻规则推演引擎、结构化知识库与开源在线图书馆。
+          </p>
+        </div>
+        <div>
+          <h4>KNOWLEDGE BASE</h4>
+          <ul>
+            <li><a href="reader.html?doc=六爻知识库%2F00_%E6%80%BB%E7%BA%B2%E4%B8%8E%E5%8F%A4%E4%BB%8A%E4%BD%93%E7%B3%BB%E5%AF%B9%E7%85%A7.md">六爻知识库（00–05）</a></li>
+            <li><a href="reader.html?doc=知识库%2F00_%E6%80%BB%E7%BA%B2%E4%B8%8E%E5%85%A8%E4%B9%A6%E5%AF%BC%E8%A7%88.md">外应知识库与 72 案例</a></li>
+            <li><a href="reader.html?doc=.agents%2Fskills%2Fliuyao-prediction%2FSKILL.md">Agent Skill 规范</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>RESOURCES</h4>
+          <ul>
+            <li><a href="reader.html">在线 PDF 原书阅读器</a></li>
+            <li><a href="https://github.com/zjin73/liuyao-skill" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="README.md" target="_blank">English README</a> · <a href="README.zh-CN.md" target="_blank">中文 README</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="monumental-mark" aria-hidden="true">LIUYAO-SKILL</div>
+
+      <div class="footer-meta">
+        <span>Built with Daylight Engineering Editorial + Obsidian Interactive Stage (design.md)</span>
+        <span>Open-source Skill &amp; Study Library · Hosted safely at /liuyao-skill/</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DETAIL PREVIEW MODAL -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="step-code" id="modalCode">KB-00</span>
+          <h3 id="modalTitle" style="margin:8px 0 0;font-size:1.25rem;">章节预览</h3>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <a id="modalOpenReaderBtn" class="btn btn-sm btn-blue" href="reader.html">阅读器精读 ↗</a>
+          <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <div class="md-prose"><p>加载中...</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/kb-bundle.js"></script>
+  <script src="assets/js/md-render.js"></script>
+  <script src="assets/js/core.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>在线图书馆与知识库阅读器 · LIUYAO-SKILL</title>
+  <meta name="description" content="在线阅读《增删卜易》《古筮真诠》《外应预测学》原书 PDF 与六爻/外应蒸馏知识库。" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="#0d1016"/>
+          <rect x="8" y="8.5" width="16" height="2.4" rx="1.2" fill="#ffffff"/>
+          <rect x="8" y="14.8" width="6.5" height="2.4" rx="1.2" fill="#4f9cf9"/>
+          <rect x="17.5" y="14.8" width="6.5" height="2.4" rx="1.2" fill="#4f9cf9"/>
+          <rect x="8" y="21.1" width="16" height="2.4" rx="1.2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">LIUYAO-SKILL · Library</span>
+      </a>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="zh">中</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a id="readerBackHome" class="btn btn-dark btn-sm" href="index.html">← 返回项目主页</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="reader-shell">
+    <aside class="reader-sidebar" aria-label="Library navigation">
+      <input id="readerSearch" class="reader-search" type="search" placeholder="筛选原书 PDF 或知识库章节..." />
+      <div id="readerCatalog"></div>
+    </aside>
+
+    <section class="reader-main">
+      <div class="reader-toolbar">
+        <div>
+          <div id="readerCrumb" class="reader-crumb">六爻知识库/00_总纲与古今体系对照.md</div>
+          <h1 id="readerDocTitle" class="reader-doc-title">00 总纲与古今体系对照</h1>
+        </div>
+        <div class="reader-toolbar-actions">
+          <a id="readerRawLink" class="btn btn-sm" href="#" target="_blank" rel="noopener">查看原始文件 ↗</a>
+          <a class="btn btn-sm btn-ghost" href="https://github.com/zjin73/liuyao-skill" target="_blank" rel="noopener">GitHub Repo</a>
+        </div>
+      </div>
+
+      <div id="readerContent">
+        <div class="md-prose"><p>正在初始化阅读器...</p></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/kb-bundle.js"></script>
+  <script src="assets/js/md-render.js"></script>
+  <script src="assets/js/reader.js"></script>
+</body>
+</html>
