@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 260" role="img" aria-labelledby="title desc">
+  <title id="title">知识推理流程</title>
+  <desc id="desc">原始文献经过理论蒸馏、规则对轨和Agent执行，形成可解释输出。</desc>
+  <defs>
+    <style>
+      .box{fill:#f5f3ee;stroke:#d8d3ca;stroke-width:1.2}.label{font:600 18px 'PingFang SC','Noto Sans CJK SC',sans-serif;fill:#1d1d1f}.sub{font:400 12px 'PingFang SC','Noto Sans CJK SC',sans-serif;fill:#77736d}.num{font:italic 18px Georgia,serif;fill:#8f3f2f}.line{stroke:#a7a198;stroke-width:1.2;fill:none}.dot{fill:#8f3f2f}
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#a7a198"/></marker>
+  </defs>
+  <path class="line" marker-end="url(#arrow)" d="M238 130H292"/>
+  <path class="line" marker-end="url(#arrow)" d="M504 130H558"/>
+  <path class="line" marker-end="url(#arrow)" d="M770 130H824"/>
+  <rect class="box" x="26" y="55" width="212" height="150" rx="18"/>
+  <rect class="box" x="292" y="55" width="212" height="150" rx="18"/>
+  <rect class="box" x="558" y="55" width="212" height="150" rx="18"/>
+  <rect class="box" x="824" y="55" width="210" height="150" rx="18"/>
+  <text class="num" x="50" y="88">I</text><circle class="dot" cx="214" cy="80" r="3"/>
+  <text class="label" x="50" y="127">文献</text><text class="sub" x="50" y="153">古籍 · 讲义 · 注释</text><text class="sub" x="50" y="175">保留来源与语境</text>
+  <text class="num" x="316" y="88">II</text><circle class="dot" cx="480" cy="80" r="3"/>
+  <text class="label" x="316" y="127">知识层</text><text class="sub" x="316" y="153">术语 · 公式 · 法则</text><text class="sub" x="316" y="175">去重、分类、对照</text>
+  <text class="num" x="582" y="88">III</text><circle class="dot" cx="746" cy="80" r="3"/>
+  <text class="label" x="582" y="127">推理层</text><text class="sub" x="582" y="153">排盘 · 路由 · 校验</text><text class="sub" x="582" y="175">确定执行顺序</text>
+  <text class="num" x="848" y="88">IV</text><circle class="dot" cx="1010" cy="80" r="3"/>
+  <text class="label" x="848" y="127">解释</text><text class="sub" x="848" y="153">结论 · 依据 · 边界</text><text class="sub" x="848" y="175">可阅读、可复查</text>
+</svg>

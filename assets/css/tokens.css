@@ -1,44 +1,17 @@
-/* Design Tokens — Daylight Engineering Minimalism + Obsidian Stage */
 :root {
-  /* Surfaces */
-  --bg: #ffffff;
-  --bg-soft: #f6f7f9;
-  --bg-obsidian: #0d1016;
-  --bg-obsidian-2: #151a23;
-
-  /* Borders */
-  --line: #eaecf0;
-  --line-strong: #d0d5dd;
-
-  /* Ink */
-  --ink: #0f1218;
-  --ink-2: #475467;
-  --ink-3: #8c95a6;
-  --ink-dim: #d0d5dd;
-
-  /* Accents */
-  --blue: #1a73e8;
-  --blue-2: #1557b0;
-  --blue-soft: #eef4ff;
-  --green: #12b76a;
-  --amber: #f79009;
-  --cyan: #06aed4;
-
-  /* Typography */
-  --sans: "Inter", "Google Sans", -apple-system, BlinkMacSystemFont, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --mono: "JetBrains Mono", "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  /* Radii & Layout */
-  --pill: 999px;
-  --r-sm: 10px;
-  --r-md: 16px;
-  --r-lg: 24px;
-  --r-xl: 32px;
-  --max: 1200px;
-  --nav-h: 64px;
-
-  /* Elevation */
-  --shadow-stage: 0 40px 90px -24px rgba(15, 18, 24, 0.34), 0 8px 24px rgba(15, 18, 24, 0.12);
-  --shadow-card: 0 20px 44px -16px rgba(15, 18, 24, 0.10);
-  --shadow-modal: 0 28px 70px rgba(15, 18, 24, 0.24);
+  --paper: #f5f3ee;
+  --paper-raised: #fbfaf7;
+  --ink: #1d1d1f;
+  --ink-soft: #64615c;
+  --ink-faint: #8c8880;
+  --line: rgba(29, 29, 31, .12);
+  --accent: #8f3f2f;
+  --accent-soft: #efe3dc;
+  --dark-paper: #181716;
+  --dark-raised: #211f1d;
+  --dark-ink: #ebe7df;
+  --sans: "PingFang SC", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  --max: 1180px;
+  --reader-size: 19px;
 }

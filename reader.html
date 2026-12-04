@@ -1,62 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>在线图书馆与知识库阅读器 · LIUYAO-SKILL</title>
-  <meta name="description" content="在线阅读《增删卜易》《古筮真诠》《外应预测学》原书 PDF 与六爻/外应蒸馏知识库。" />
-  <link rel="stylesheet" href="assets/css/tokens.css" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>在线阅读 · LIUYAO</title>
+  <meta name="description" content="以电子书方式阅读 LIUYAO 的理论章节。">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-link" href="index.html">
-        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="28" height="28" rx="8" fill="#0d1016"/>
-          <rect x="8" y="8.5" width="16" height="2.4" rx="1.2" fill="#ffffff"/>
-          <rect x="8" y="14.8" width="6.5" height="2.4" rx="1.2" fill="#4f9cf9"/>
-          <rect x="17.5" y="14.8" width="6.5" height="2.4" rx="1.2" fill="#4f9cf9"/>
-          <rect x="8" y="21.1" width="16" height="2.4" rx="1.2" fill="#ffffff"/>
-        </svg>
-        <span class="brand-name">LIUYAO-SKILL · Library</span>
-      </a>
+<body class="reader-page">
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
 
-      <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Language switch">
-          <button type="button" class="lang-btn active" data-lang="zh">中</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-        </div>
-        <a id="readerBackHome" class="btn btn-dark btn-sm" href="index.html">← 返回项目主页</a>
-      </div>
+  <header class="reader-header">
+    <button id="catalogToggle" class="icon-button catalog-toggle" type="button" aria-label="打开目录" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="reader-brand" href="index.html">LIUYAO <small>阅读</small></a>
+    <div class="reader-controls" aria-label="阅读设置">
+      <button id="fontDecrease" class="text-control" type="button" aria-label="减小字号">A−</button>
+      <button id="fontIncrease" class="text-control" type="button" aria-label="增大字号">A＋</button>
+      <button id="themeToggle" class="icon-button theme-toggle" type="button" aria-label="切换明暗主题">◐</button>
     </div>
   </header>
 
-  <main class="reader-shell">
-    <aside class="reader-sidebar" aria-label="Library navigation">
-      <input id="readerSearch" class="reader-search" type="search" placeholder="筛选原书 PDF 或知识库章节..." />
-      <div id="readerCatalog"></div>
+  <div class="reader-layout">
+    <aside id="readerSidebar" class="reader-sidebar" aria-label="图书目录">
+      <div class="catalog-head">
+        <p>目录</p>
+        <button id="catalogClose" class="catalog-close" type="button" aria-label="关闭目录">×</button>
+      </div>
+      <label class="catalog-search">
+        <span class="sr-only">搜索章节</span>
+        <input id="readerSearch" type="search" placeholder="搜索理论章节">
+      </label>
+      <nav id="readerCatalog" class="reader-catalog"></nav>
+      <div class="catalog-note">本阅读器聚焦理论内容，仅保留少量用于说明规则的案例节选。</div>
     </aside>
 
-    <section class="reader-main">
-      <div class="reader-toolbar">
-        <div>
-          <div id="readerCrumb" class="reader-crumb">六爻知识库/00_总纲与古今体系对照.md</div>
-          <h1 id="readerDocTitle" class="reader-doc-title">00 总纲与古今体系对照</h1>
-        </div>
-        <div class="reader-toolbar-actions">
-          <a id="readerRawLink" class="btn btn-sm" href="#" target="_blank" rel="noopener">查看原始文件 ↗</a>
-          <a class="btn btn-sm btn-ghost" href="https://github.com/zjin73/liuyao-skill" target="_blank" rel="noopener">GitHub Repo</a>
-        </div>
-      </div>
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-      <div id="readerContent">
-        <div class="md-prose"><p>正在初始化阅读器...</p></div>
-      </div>
-    </section>
-  </main>
+    <main class="reader-main">
+      <article class="book-page">
+        <header class="chapter-header">
+          <p id="readerSeries" class="chapter-series">六爻 · 理论卷</p>
+          <h1 id="readerDocTitle">总纲与古今体系对照</h1>
+          <p id="readerSummary" class="chapter-summary">从古典术语到现代规则结构，建立全书的阅读坐标。</p>
+          <div class="chapter-rule"><span></span></div>
+        </header>
+        <div id="readerContent" class="md-prose" aria-live="polite">
+          <p class="loading-copy">正在展开章节……</p>
+        </div>
+        <nav class="chapter-nav" aria-label="章节翻页">
+          <button id="prevChapter" type="button"><span>上一章</span><strong></strong></button>
+          <button id="nextChapter" type="button"><span>下一章</span><strong></strong></button>
+        </nav>
+      </article>
+    </main>
+  </div>
 
-  <script src="assets/js/kb-bundle.js"></script>
   <script src="assets/js/md-render.js"></script>
   <script src="assets/js/reader.js"></script>
 </body>
