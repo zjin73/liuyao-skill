@@ -209,6 +209,20 @@
       minNodes: 18, density: 54, speed: .12, linkDistance: 130,
       nodeColor: 'rgba(26,115,232,.20)', lineColor: (alpha) => `rgba(26,115,232,${alpha * .075})`
     });
+    document.querySelectorAll('.guide-copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const wrap = btn.closest('.guide-code-wrap');
+        const code = wrap ? wrap.querySelector('code') : null;
+        if (!code) return;
+        const text = code.textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        const prev = btn.textContent;
+        btn.textContent = document.documentElement.lang.startsWith('en') ? 'Copied' : '已复制';
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      });
+    });
     bindScrollEffects();
   });
 })();

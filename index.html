@@ -8,7 +8,7 @@
   <meta name="description" content="将六爻与外应文献整理为可检索、可解释、可复用的知识结构，并封装为 Agent Skill。">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/showcase.css?v=elements-1">
+  <link rel="stylesheet" href="assets/css/showcase.css?v=elements-3">
 </head>
 <body class="showcase-page">
   <div id="siteScrollProgress" class="site-scroll-progress" aria-hidden="true"></div>
@@ -41,14 +41,15 @@
         </div>
       </div>
       <div class="hero-object" data-reveal>
-        <div class="elemental-field" aria-label="六十四卦与风雨雷电火土水动态变换">
+        <div class="elemental-field" aria-label="卦象动态转化与风雨雷电火土水自然特效">
           <canvas id="stageCanvas" aria-hidden="true"></canvas>
           <div class="elemental-caption">
-            <span class="elemental-eyebrow">THE BOOK OF CHANGES</span>
-            <strong id="hexagramName">乾 · 为天</strong>
-            <span id="stageState">天行健 · 六爻流转</span>
+            <span class="elemental-eyebrow">HEXAGRAM TRANSFORMATION</span>
+            <strong id="hexagramName">雷风恒 → 风雷益</strong>
+            <span id="stageState">全卦互易之变 · 雷电交作，巽风相煽</span>
           </div>
-          <div class="elemental-legend" aria-hidden="true"><span>风</span><span>雨</span><span>雷</span><span>电</span><span>火</span><span>土</span><span>水</span></div>
+          <div id="elementLegend" class="elemental-legend" aria-hidden="true"><span>风</span><span>雨</span><span>雷</span><span>电</span><span>火</span><span>土</span><span>水</span></div>
+          <div id="stageDots" class="stage-dots" aria-label="切换演进卦象"></div>
         </div>
       </div>
     </section>
@@ -101,26 +102,26 @@
 
       <div class="work-list">
         <article class="work-row" data-reveal>
-          <span class="work-num">01</span>
           <div>
+            <span class="work-num">01</span>
             <h3>理论电子书</h3>
-            <p>以章节为单位在线阅读，采用苹果书风苹方排版与清晰的矢量原理图解，专注理论脉络与长文专注体验。</p>
+            <p>章节化在线阅读，采用苹果书风苹方排版与清晰的矢量原理图解，专注理论脉络与长文沉浸体验。</p>
           </div>
           <a href="reader.html">阅读 ↗</a>
         </article>
         <article class="work-row" data-reveal>
-          <span class="work-num">02</span>
           <div>
+            <span class="work-num">02</span>
             <h3>双知识体系</h3>
-            <p>六爻强调装卦与规则流水线；外应强调动静、体用与类象。两套体系可独立阅读，也可协同解释。</p>
+            <p>六爻强调装卦与规则流水线；外应强调动静、体用与类象。两套体系可独立研读，也可协同互证。</p>
           </div>
           <a href="reader.html?doc=知识库%2F00_总纲与全书导览.md">浏览 ↗</a>
         </article>
         <article class="work-row" data-reveal>
-          <span class="work-num">03</span>
           <div>
+            <span class="work-num">03</span>
             <h3>可调用 Skill</h3>
-            <p>统一输入、排盘、规则匹配与输出格式。项目的重点不是“神秘感”，而是流程透明和结果可追溯。</p>
+            <p>统一输入、脚本排盘、规则过滤与结构化输出。项目重点在于推理流程透明与每步可回溯验证。</p>
           </div>
           <a href="https://github.com/zjin73/liuyao-skill/tree/main/.agents/skills/liuyao-prediction" target="_blank" rel="noopener">代码 ↗</a>
         </article>
@@ -144,9 +145,11 @@
           </div>
           <h3>克隆仓库并挂载 Agent Skill</h3>
           <p>克隆仓库，或将 <code>.agents/skills/liuyao-prediction/</code> 复制到任意工作区或全局技能目录，即可被 Antigravity、Claude Code、Codex、Cursor 等自动识别。</p>
-          <pre class="guide-code"><code>git clone https://github.com/zjin73/liuyao-skill.git
-# 挂载到任意项目的本地技能目录（零第三方依赖）
-cp -r liuyao-skill/.agents/skills/liuyao-prediction /your/project/.agents/skills/</code></pre>
+          <div class="guide-code-wrap">
+            <button type="button" class="guide-copy-btn">复制</button>
+            <pre class="guide-code"><code>git clone https://github.com/zjin73/liuyao-skill.git
+cp -r liuyao-skill/.agents/skills/liuyao-prediction /your/workspace/.agents/skills/</code></pre>
+          </div>
         </article>
 
         <article class="guide-step">
@@ -155,7 +158,7 @@ cp -r liuyao-skill/.agents/skills/liuyao-prediction /your/project/.agents/skills
             <span class="guide-step-tag">三模式统一</span>
           </div>
           <h3>直接用自然语言向 Agent 提问</h3>
-          <p>无需手动切换技能：仅提供摇钱六爻与时间自动走 <strong>模式 A（纯六爻）</strong>；同时描述现场外应则进入 <strong>模式 B（六爻+外应协同）</strong>；摇卦被打断或无卦直问则切入 <strong>模式 C（外应速断）</strong>。</p>
+          <p>仅提供摇钱六爻与时间自动走 <strong>模式 A（纯六爻）</strong>；附带现场外应进入 <strong>模式 B（协同）</strong>；摇卦被打断或无卦直问则切入 <strong>模式 C（外应速断）</strong>。</p>
           <div class="guide-prompt">示例：「卯月甲子日测合作求财，自初至上为 101O0X（另起卦时窗外突然打雷），请按六爻+外应合断。」</div>
         </article>
 
@@ -165,12 +168,12 @@ cp -r liuyao-skill/.agents/skills/liuyao-prediction /your/project/.agents/skills
             <span class="guide-step-tag">Python 3 标准库</span>
           </div>
           <h3>调用脚本完成零误差排盘与底表输出</h3>
-          <p>Agent 会自动先执行 <code>paipan.py</code>，你也可以直接在终端手动调用。<code>--yaos</code> 按自初爻至上爻顺序传入 <code>1/0/O/X</code> 或 <code>单,拆,重,单,交,拆</code>，加 <code>--json</code> 可输出结构化 JSON。</p>
-          <pre class="guide-code"><code>python3 .agents/skills/liuyao-prediction/scripts/paipan.py \
-  --yaos 101O0X \
-  --month 卯 \
-  --day 甲子 \
-  --yongshen 妻财</code></pre>
+          <p><code>--yaos</code> 按自初至上顺序传入 <code>1/0/O/X</code> 或 <code>单,拆,重,单,交,拆</code>，配合 <code>--month</code>、<code>--day</code> 运行，加 <code>--json</code> 输出结构化底表。</p>
+          <div class="guide-code-wrap">
+            <button type="button" class="guide-copy-btn">复制</button>
+            <pre class="guide-code"><code>python3 .agents/skills/liuyao-prediction/scripts/paipan.py \
+  --yaos 101O0X --month 卯 --day 甲子 --yongshen 妻财</code></pre>
+          </div>
         </article>
 
         <article class="guide-step">
@@ -178,11 +181,13 @@ cp -r liuyao-skill/.agents/skills/liuyao-prediction /your/project/.agents/skills
             <span class="guide-step-num">STEP 04 · REASON &amp; READ</span>
             <span class="guide-step-tag">理象分离</span>
           </div>
-          <h3>依据两层规范推演并随时查证原书理论</h3>
-          <p>脚本输出八宫世应、伏神、旬空、暗动与进退预警后，推理严格遵守“吉凶极简层 ⊥ 细节全量层”隔离规范；需要核对古今规则边界时，可直接进入在线阅读器翻阅 9 章精编理论。</p>
-          <pre class="guide-code"><code># 本地启动项目展示页与电子书阅读器
-python3 -m http.server 8000
+          <h3>依两层隔离规范推演与本地预览</h3>
+          <p>脚本算准八宫世应与动变预警后，严格隔离吉凶极简层与细节象意层；随时可在本地启动纯静态服务器在线精读 9 章理论电子书。</p>
+          <div class="guide-code-wrap">
+            <button type="button" class="guide-copy-btn">复制</button>
+            <pre class="guide-code"><code>python3 -m http.server 8000
 # 浏览器打开 http://localhost:8000/index.html</code></pre>
+          </div>
         </article>
       </div>
 
@@ -204,7 +209,7 @@ python3 -m http.server 8000
       <a href="https://github.com/zjin73/liuyao-skill" target="_blank" rel="noopener">GitHub</a>
     </div>
   </footer>
-  <script src="assets/js/showcase.js?v=hexagrams-2"></script>
-  <script src="assets/js/elements.js?v=1"></script>
+  <script src="assets/js/showcase.js?v=hexagrams-3"></script>
+  <script src="assets/js/elements.js?v=3"></script>
 </body>
 </html>

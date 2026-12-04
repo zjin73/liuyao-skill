@@ -8,7 +8,7 @@
   <meta name="description" content="Distilling classical Six-Yao and Waiying treatises into a readable theory library, deterministic Python charting engine, and traceable Agent Skill.">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/showcase.css?v=elements-2">
+  <link rel="stylesheet" href="assets/css/showcase.css?v=elements-3">
 </head>
 <body class="showcase-page">
   <div id="siteScrollProgress" class="site-scroll-progress" aria-hidden="true"></div>
@@ -41,14 +41,15 @@
         </div>
       </div>
       <div class="hero-object" data-reveal>
-        <div class="elemental-field" aria-label="Dynamic visualization of the 64 hexagrams and natural elements">
+        <div class="elemental-field" aria-label="Dynamic visualization of hexagram transformations and natural elements">
           <canvas id="stageCanvas" aria-hidden="true"></canvas>
           <div class="elemental-caption">
-            <span class="elemental-eyebrow">THE BOOK OF CHANGES</span>
-            <strong id="hexagramName">Qian · Heaven (乾)</strong>
-            <span id="stageState">Heaven in motion · drifting clouds</span>
+            <span class="elemental-eyebrow">HEXAGRAM TRANSFORMATION</span>
+            <strong id="hexagramName">Heng · Duration → Yi · Increase</strong>
+            <span id="stageState">Hexagram Inversion · Thunder &amp; Wind</span>
           </div>
-          <div class="elemental-legend" aria-hidden="true"><span>Wind</span><span>Rain</span><span>Thunder</span><span>Light</span><span>Fire</span><span>Earth</span><span>Water</span></div>
+          <div id="elementLegend" class="elemental-legend" aria-hidden="true"><span>Wind</span><span>Rain</span><span>Thunder</span><span>Light</span><span>Fire</span><span>Earth</span><span>Water</span></div>
+          <div id="stageDots" class="stage-dots" aria-label="Switch transformation preset"></div>
         </div>
       </div>
     </section>
@@ -101,24 +102,24 @@
 
       <div class="work-list">
         <article class="work-row" data-reveal>
-          <span class="work-num">01</span>
           <div>
-            <h3>Theory-First Online Reader</h3>
+            <span class="work-num">01</span>
+            <h3>Theory-First Reader</h3>
             <p>Chapter-based HTML reading inspired by Apple Books, rendered in PingFang typography with crisp vector diagrams across Day, Sepia, and Night modes.</p>
           </div>
           <a href="reader.html">Read ↗</a>
         </article>
         <article class="work-row" data-reveal>
-          <span class="work-num">02</span>
           <div>
+            <span class="work-num">02</span>
             <h3>Dual Knowledge Bases</h3>
             <p>Liuyao focuses on deterministic Najia charting and IF-THEN pipelines; Waiying covers dynamic omens, dual-Taiji coordinates, and synergy arbitration.</p>
           </div>
           <a href="reader.html?doc=知识库%2F00_总纲与全书导览.md">Explore ↗</a>
         </article>
         <article class="work-row" data-reveal>
-          <span class="work-num">03</span>
           <div>
+            <span class="work-num">03</span>
             <h3>Offline Agent Skill</h3>
             <p>Standardizes input routing, Bagong calculation, rule filtering, and structured output with zero external API or package dependencies.</p>
           </div>
@@ -143,10 +144,12 @@
             <span class="guide-step-tag">Offline Ready</span>
           </div>
           <h3>Clone &amp; Mount the Agent Skill</h3>
-          <p>Clone the repository or copy <code>.agents/skills/liuyao-prediction/</code> into your workspace or global skills folder (compatible with Antigravity, Claude Code, Codex, and Cursor).</p>
-          <pre class="guide-code"><code>git clone https://github.com/zjin73/liuyao-skill.git
-# Copy into any workspace's .agents/skills/ directory
-cp -r liuyao-skill/.agents/skills/liuyao-prediction /your/project/.agents/skills/</code></pre>
+          <p>Clone the repository or copy <code>.agents/skills/liuyao-prediction/</code> into your workspace or global skills folder (Antigravity, Claude Code, Codex, and Cursor).</p>
+          <div class="guide-code-wrap">
+            <button type="button" class="guide-copy-btn">Copy</button>
+            <pre class="guide-code"><code>git clone https://github.com/zjin73/liuyao-skill.git
+cp -r liuyao-skill/.agents/skills/liuyao-prediction /your/workspace/.agents/skills/</code></pre>
+          </div>
         </article>
 
         <article class="guide-step">
@@ -155,8 +158,8 @@ cp -r liuyao-skill/.agents/skills/liuyao-prediction /your/project/.agents/skills
             <span class="guide-step-tag">3 Modes</span>
           </div>
           <h3>Prompt Your Agent Naturally</h3>
-          <p>A single unified skill handles all workflows automatically: coin toss + date triggers <strong>Mode A (Pure Liuyao)</strong>; adding situational omens activates <strong>Mode B (Synergy)</strong>; interrupted casting routes to <strong>Mode C (Waiying Rapid)</strong>.</p>
-          <div class="guide-prompt">Example: "Mao month, Jiazi day, asking about partnership wealth. Lines bottom-to-top: 101O0X (thunder struck outside while casting). Run Mode B synergy analysis."</div>
+          <p>Coin toss + date triggers <strong>Mode A (Pure Liuyao)</strong>; adding situational omens activates <strong>Mode B (Synergy)</strong>; interrupted casting routes to <strong>Mode C (Waiying Rapid)</strong>.</p>
+          <div class="guide-prompt">Example: "Mao month, Jiazi day, partnership wealth. Lines bottom-to-top: 101O0X (thunder struck outside while casting). Analyze via Mode B synergy."</div>
         </article>
 
         <article class="guide-step">
@@ -165,12 +168,12 @@ cp -r liuyao-skill/.agents/skills/liuyao-prediction /your/project/.agents/skills
             <span class="guide-step-tag">Python 3 Stdlib</span>
           </div>
           <h3>Invoke Deterministic Charting via CLI</h3>
-          <p>Agents call <code>paipan.py</code> automatically in Step 1, or you can invoke it standalone. Pass six lines bottom-to-top via <code>--yaos</code> (<code>1/0/O/X</code> or Chinese tokens), plus <code>--json</code> for structured output.</p>
-          <pre class="guide-code"><code>python3 .agents/skills/liuyao-prediction/scripts/paipan.py \
-  --yaos 101O0X \
-  --month 卯 \
-  --day 甲子 \
-  --yongshen 妻财</code></pre>
+          <p>Pass six lines bottom-to-top via <code>--yaos</code> (<code>1/0/O/X</code> or Chinese tokens), plus <code>--month</code>, <code>--day</code>, and optional <code>--json</code> for structured output.</p>
+          <div class="guide-code-wrap">
+            <button type="button" class="guide-copy-btn">Copy</button>
+            <pre class="guide-code"><code>python3 .agents/skills/liuyao-prediction/scripts/paipan.py \
+  --yaos 101O0X --month 卯 --day 甲子 --yongshen 妻财</code></pre>
+          </div>
         </article>
 
         <article class="guide-step">
@@ -178,10 +181,13 @@ cp -r liuyao-skill/.agents/skills/liuyao-prediction /your/project/.agents/skills
             <span class="guide-step-num">STEP 04 · TRACE &amp; READ</span>
             <span class="guide-step-tag">L1 ⊥ L2</span>
           </div>
-          <h3>Execute Isolated Reasoning &amp; Local Preview</h3>
-          <p>After computing Eight-Palace Shi/Ying, Fu-Shen, Xunkong, Dark-Move, and Disaster signals, inference enforces strict Outcome-vs-Imagery layer separation. Serve the site locally anytime with Python:</p>
-          <pre class="guide-code"><code>python3 -m http.server 8000
+          <h3>Run Isolated Reasoning &amp; Local Preview</h3>
+          <p>Qualitative evaluation strictly isolates outcome lines from detail imagery; serve the showcase and 9-chapter theory library locally anytime with Python.</p>
+          <div class="guide-code-wrap">
+            <button type="button" class="guide-copy-btn">Copy</button>
+            <pre class="guide-code"><code>python3 -m http.server 8000
 # Open http://localhost:8000/en.html or /reader.html</code></pre>
+          </div>
         </article>
       </div>
 
@@ -203,7 +209,7 @@ cp -r liuyao-skill/.agents/skills/liuyao-prediction /your/project/.agents/skills
       <a href="https://github.com/zjin73/liuyao-skill" target="_blank" rel="noopener">GitHub</a>
     </div>
   </footer>
-  <script src="assets/js/showcase.js?v=hexagrams-2"></script>
-  <script src="assets/js/elements.js?v=2"></script>
+  <script src="assets/js/showcase.js?v=hexagrams-3"></script>
+  <script src="assets/js/elements.js?v=3"></script>
 </body>
 </html>
