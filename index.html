@@ -21,6 +21,8 @@
       <a href="#idea">理念</a>
       <a href="#method">方法</a>
       <a href="#work">工作</a>
+      <a href="#usage">使用指南</a>
+      <a class="nav-lang" href="en.html" lang="en">EN</a>
       <a class="nav-star" href="https://github.com/zjin73/liuyao-skill" target="_blank" rel="noopener">☆ Star</a>
       <a class="nav-reader" href="reader.html">开始阅读</a>
     </nav>
@@ -102,7 +104,7 @@
           <span class="work-num">01</span>
           <div>
             <h3>理论电子书</h3>
-            <p>以章节为单位在线阅读，使用适合长文本的字号、行宽和留白。阅读器不再嵌入或暴露原始 PDF。</p>
+            <p>以章节为单位在线阅读，采用苹果书风苹方排版与清晰的矢量原理图解，专注理论脉络与长文专注体验。</p>
           </div>
           <a href="reader.html">阅读 ↗</a>
         </article>
@@ -125,14 +127,68 @@
       </div>
     </section>
 
-    <section class="principles section-rule" data-reveal>
-      <p class="section-label">04 · 阅读原则</p>
-      <div class="principle-layout">
-        <h2>理论优先，<br>案例克制。</h2>
+    <section id="usage" class="principles section-rule" data-reveal>
+      <div class="section-heading">
         <div>
-          <p>案例只在帮助理解规则时出现，并经过节选与重新组织。阅读目录不再陈列 72 个完整案例，也不把 PDF 文件当作电子书。</p>
-          <p>本项目用于传统文化知识整理与推理方法研究，不构成医疗、法律、投资或其他现实决策建议。</p>
+          <p class="section-label">04 · 使用指南</p>
+          <h2>四步上手与调用说明</h2>
         </div>
+        <p>整个系统既可以作为在线理论电子书研读，也能作为纯本地离线 Agent Skill 挂载到主流 AI 编程助手或通过 Python 终端直接调用。</p>
+      </div>
+
+      <div class="guide-steps">
+        <article class="guide-step">
+          <div class="guide-step-head">
+            <span class="guide-step-num">STEP 01 · INSTALL SKILL</span>
+            <span class="guide-step-tag">完全离线</span>
+          </div>
+          <h3>克隆仓库并挂载 Agent Skill</h3>
+          <p>克隆仓库，或将 <code>.agents/skills/liuyao-prediction/</code> 复制到任意工作区或全局技能目录，即可被 Antigravity、Claude Code、Codex、Cursor 等自动识别。</p>
+          <pre class="guide-code"><code>git clone https://github.com/zjin73/liuyao-skill.git
+# 挂载到任意项目的本地技能目录（零第三方依赖）
+cp -r liuyao-skill/.agents/skills/liuyao-prediction /your/project/.agents/skills/</code></pre>
+        </article>
+
+        <article class="guide-step">
+          <div class="guide-step-head">
+            <span class="guide-step-num">STEP 02 · AUTO ROUTING</span>
+            <span class="guide-step-tag">三模式统一</span>
+          </div>
+          <h3>直接用自然语言向 Agent 提问</h3>
+          <p>无需手动切换技能：仅提供摇钱六爻与时间自动走 <strong>模式 A（纯六爻）</strong>；同时描述现场外应则进入 <strong>模式 B（六爻+外应协同）</strong>；摇卦被打断或无卦直问则切入 <strong>模式 C（外应速断）</strong>。</p>
+          <div class="guide-prompt">示例：「卯月甲子日测合作求财，自初至上为 101O0X（另起卦时窗外突然打雷），请按六爻+外应合断。」</div>
+        </article>
+
+        <article class="guide-step">
+          <div class="guide-step-head">
+            <span class="guide-step-num">STEP 03 · SCRIPT PAIPAN</span>
+            <span class="guide-step-tag">Python 3 标准库</span>
+          </div>
+          <h3>调用脚本完成零误差排盘与底表输出</h3>
+          <p>Agent 会自动先执行 <code>paipan.py</code>，你也可以直接在终端手动调用。<code>--yaos</code> 按自初爻至上爻顺序传入 <code>1/0/O/X</code> 或 <code>单,拆,重,单,交,拆</code>，加 <code>--json</code> 可输出结构化 JSON。</p>
+          <pre class="guide-code"><code>python3 .agents/skills/liuyao-prediction/scripts/paipan.py \
+  --yaos 101O0X \
+  --month 卯 \
+  --day 甲子 \
+  --yongshen 妻财</code></pre>
+        </article>
+
+        <article class="guide-step">
+          <div class="guide-step-head">
+            <span class="guide-step-num">STEP 04 · REASON &amp; READ</span>
+            <span class="guide-step-tag">理象分离</span>
+          </div>
+          <h3>依据两层规范推演并随时查证原书理论</h3>
+          <p>脚本输出八宫世应、伏神、旬空、暗动与进退预警后，推理严格遵守“吉凶极简层 ⊥ 细节全量层”隔离规范；需要核对古今规则边界时，可直接进入在线阅读器翻阅 9 章精编理论。</p>
+          <pre class="guide-code"><code># 本地启动项目展示页与电子书阅读器
+python3 -m http.server 8000
+# 浏览器打开 http://localhost:8000/index.html</code></pre>
+        </article>
+      </div>
+
+      <div class="disclaimer-banner">
+        <p><strong>研究用途与边界声明：</strong>本项目用于传统文化知识整理与推理方法研究，不构成医疗、法律、投资或其他现实决策建议。</p>
+        <a class="button button-secondary" href="en.html" lang="en">English Edition ↗</a>
       </div>
     </section>
   </main>
@@ -144,6 +200,7 @@
     </div>
     <div class="footer-links">
       <a href="reader.html">阅读</a>
+      <a href="en.html" lang="en">English</a>
       <a href="https://github.com/zjin73/liuyao-skill" target="_blank" rel="noopener">GitHub</a>
     </div>
   </footer>

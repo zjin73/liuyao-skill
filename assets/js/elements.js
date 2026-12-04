@@ -6,8 +6,13 @@
   const label = document.getElementById('hexagramName');
   const subtitle = document.getElementById('stageState');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const names = ['乾 · 为天','坤 · 为地','震 · 为雷','巽 · 为风','坎 · 为水','离 · 为火','艮 · 为山','兑 · 为泽'];
-  const notes = ['天行健 · 云气舒展','地势坤 · 山川凝聚','雷动九天 · 电光乍现','风行万里 · 气流回旋','水润万物 · 雨丝垂落','火焰跃动 · 光影流转','山形静立 · 大地生长','泽气蒸腾 · 波光盈盈'];
+  const isEn = document.documentElement.lang.startsWith('en');
+  const names = isEn
+    ? ['Qian · Heaven (乾)', 'Kun · Earth (坤)', 'Zhen · Thunder (震)', 'Xun · Wind (巽)', 'Kan · Water (坎)', 'Li · Fire (离)', 'Gen · Mountain (艮)', 'Dui · Lake (兑)']
+    : ['乾 · 为天','坤 · 为地','震 · 为雷','巽 · 为风','坎 · 为水','离 · 为火','艮 · 为山','兑 · 为泽'];
+  const notes = isEn
+    ? ['Heaven in motion · drifting clouds', 'Earth receptive · mountain ridges', 'Thunder stirs · sudden lightning', 'Wind sweeps · swirling currents', 'Water nourishes · falling rain', 'Flame leaps · shifting radiance', 'Mountain stills · quiet ground', 'Marsh mist rises · rippling light']
+    : ['天行健 · 云气舒展','地势坤 · 山川凝聚','雷动九天 · 电光乍现','风行万里 · 气流回旋','水润万物 · 雨丝垂落','火焰跃动 · 光影流转','山形静立 · 大地生长','泽气蒸腾 · 波光盈盈'];
   const trigrams = [7,0,4,3,2,5,1,6];
   let w = 0, h = 0, dpr = 1;
   let start = performance.now();

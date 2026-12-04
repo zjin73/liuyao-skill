@@ -1,75 +1,101 @@
 <div align="center">
 
-# LIUYAO · 六爻知识工程
+# LIUYAO · 古筮六爻与外应知识工程
 
 ### 让古籍中的经验，成为可追溯的推理。
 
-**六十四卦动态演绎 · 纯阅读电子书 · 可解释 Agent Skill**
+**六十四卦动态演绎 · 苹果书风理论电子书 · 离线可执行 Agent Skill**
 
-[![动态演示](https://img.shields.io/badge/Live_Demo-007AFF?style=for-the-badge&logo=safari&logoColor=white)](https://zjin73.github.io/liuyao-skill/)
-[![在线阅读](https://img.shields.io/badge/Read_Online-8B5CF6?style=for-the-badge&logo=bookstack&logoColor=white)](https://zjin73.github.io/liuyao-skill/reader.html)
-[![源码](https://img.shields.io/badge/Source_GitHub-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/zjin73/liuyao-skill)
+[![中文展示页](https://img.shields.io/badge/展示主页-中文版-1a73e8?style=for-the-badge)](https://zjin73.github.io/liuyao-skill/)
+[![English Page](https://img.shields.io/badge/Showcase-English-0f1218?style=for-the-badge)](https://zjin73.github.io/liuyao-skill/en.html)
+[![在线阅读](https://img.shields.io/badge/在线阅读器-理论电子书-8B5CF6?style=for-the-badge)](https://zjin73.github.io/liuyao-skill/reader.html)
+[![Skill](https://img.shields.io/badge/Agent_Skill-完全离线可用-12b76a?style=for-the-badge)](.agents/skills/liuyao-prediction/SKILL.md)
 
-**简体中文** · [English / Bilingual](README.md)
+**简体中文** · [English README](README.md) · [English Showcase ↗](https://zjin73.github.io/liuyao-skill/en.html)
 
 </div>
 
 ---
 
-将六爻与外应文献整理为可阅读、可检索、可解释、可复用的知识与推理系统。
+## 项目简介
+
+将《增删卜易》《古筮真诠》《外应预测学》中的理论、术语与推演规律整理为：
+1. **Apple Books 风格纯阅读理论电子书**（[reader.html](https://zjin73.github.io/liuyao-skill/reader.html)）：苹方排版、白昼/暖纸/夜间三色主题，内嵌清晰重绘的矢量原理图解；
+2. **结构化六爻与外应知识库**（`六爻知识库/`、`知识库/`）；
+3. **可完全离线运行的统一 Agent Skill**（`.agents/skills/liuyao-prediction/` + 零外部依赖排盘脚本 `paipan.py`）。
 
 <div align="center">
   <img src="assets/figures/theory-pipeline.svg" width="900" alt="文献、知识、推理与解释的四层流程图">
 </div>
 
-<p align="center"><i>文献 → 知识 → 推理 → 解释，每一步都可以回溯。</i></p>
+---
 
-## 这项工作是什么
+## 一步步使用与调用指南
 
-LIUYAO 不是把原书逐页搬到网页上的资料站。它更关注文献中真正可复用的部分：理论、术语、判断规则、适用条件与推理顺序，并将这些内容重新组织为：
+### 第 1 步：克隆仓库并装载 Skill（纯本地离线）
+克隆仓库，或将 `.agents/skills/liuyao-prediction/` 复制到任意工作区或全局技能目录，即可被 **Antigravity、Claude Code、Codex、Cursor** 等直接识别（**仅需 Python ≥ 3.8 标准库，无需联网或第三方包**）：
 
-- 一套接近原生电子书体验的在线阅读器；
-- 一套六爻理论知识库；
-- 一套外应理论知识库；
-- 一个具备明确路由、计算与解释流程的 Agent Skill。
+```bash
+git clone https://github.com/zjin73/liuyao-skill.git
+cd liuyao-skill
 
-案例只在帮助理解理论时节选出现，不再完整铺陈大量卦例。站点也不嵌入或提供原书 PDF 下载入口。
+# 如需挂载到你自己的其他工作区：
+cp -r .agents/skills/liuyao-prediction /path/to/your/workspace/.agents/skills/
+```
 
-## 核心特色
+### 第 2 步：在对话中向 Agent 发起调用（自动识别三种模式）
+装载后用自然语言提问即可，[SKILL.md](.agents/skills/liuyao-prediction/SKILL.md) 会自动完成路由：
+- **模式 A（纯六爻，默认）**：只给出摇卦记录与月日干支，按《增删卜易》《古筮真诠》推进 1–5 步。
+  > 示例：「卯月甲子日问合作求财，自初爻至上爻为 `101O0X`，请按六爻规范推演。」
+- **模式 B（六爻 + 外应协同）**：同时描述摇卦或问测时的现场异动、方位或来电打断，自动接入 [waiying_synergy.md](.agents/skills/liuyao-prediction/references/waiying_synergy.md) 互证定疑。
+  > 示例：「卯月甲子日占问同上 `101O0X`，起第四爻时窗外突然打雷，请六爻+外应合断。」
+- **模式 C（打断停摇 / 纯外应速断）**：摇卦途中有强外应打断（立即停摇、绝不重摇）或无卦直测时，直接运行外应 6 步速断协议。
 
-| 特色 | 实现 | 带来的体验 |
-|:--|:--|:--|
-| 六十四卦动态演绎 | 六十四种爻组合环绕六爻核心，风雨雷电、火土水随卦象变化 | 在首页直接感受“变化”的主题 |
-| 理论优先 | 六爻与外应分别整理总纲、术语、规则和推演流程 | 从方法入手，不迷失在案例列表里 |
-| 纯阅读模式 | 苹方排版 HTML 章节、日白/暖纸/夜间三色主题、高清矢量图解与阅读进度 | 贴近 Apple Books 的专注阅读节奏 |
-| 可追溯 Agent | 脚本排盘、规则对轨、结论与依据分层 | 便于复查判断过程和适用边界 |
+### 第 3 步：直接调用确定性排盘脚本（CLI / JSON）
+Agent 在推演第 1 步会自动调用 `paipan.py` 避免心算错位；你也可以直接在终端单独调用：
 
-## 四层知识链
+```bash
+python3 .agents/skills/liuyao-prediction/scripts/paipan.py \
+  --yaos 101O0X \
+  --month 卯 \
+  --day 甲子 \
+  --yongshen 妻财
+```
 
-1. **文献**：保留来源、人物与古典语境。
-2. **知识**：提取术语、公式与规则，标注不同理论的分歧。
-3. **推理**：按输入、排盘、条件判断和规则过滤执行。
-4. **解释**：交代结论、依据和不确定的边界。
+参数说明：
+- `--yaos`：自初爻至上爻 6 爻序列，支持 `1/0/O/X`（少阳/少阴/老阳动/老阴动）或逗号分隔 `单,拆,重,单,交,拆`；
+- `--month`：月建地支（如 `寅`、`卯`、…、`丑`）；
+- `--day`：日柱干支（如 `甲子`、`庚寅`）；
+- `--yongshen`（可选）：直接指定用神（`父母` / `官鬼` / `兄弟` / `妻财` / `子孙` / `世爻` / `应爻`）；
+- `--json`（可选）：输出完整结构化 JSON（本变卦、八宫世应、六亲、伏神、六神、旬空、月破、日冲暗动/日破、吉凶进退神、反吟、三合局候选、灾卦预警及心念爻 4 步定位）。
 
-[**体验动态主页 ↗**](https://zjin73.github.io/liuyao-skill/) · [**进入理论电子书 ↗**](https://zjin73.github.io/liuyao-skill/reader.html) · [**阅读 Skill 协议 ↗**](.agents/skills/liuyao-prediction/SKILL.md)
+### 第 4 步：两层隔离推演与本地网页预览
+推演过程严格隔离**吉凶极简层**（月令+日令+主卦+变卦动爻）与**细节象意层**（六神、十二长生、神煞、藏爻、变卦静爻），杜绝混层误判。本地预览展示页与在线电子书可运行：
+
+```bash
+python3 -m http.server 8000
+# 浏览器打开 http://localhost:8000/index.html （中文）
+# 或 http://localhost:8000/en.html （英文） / http://localhost:8000/reader.html （阅读器）
+```
+
+---
 
 ## 仓库结构
 
 ```text
-.agents/skills/liuyao-prediction/   Agent Skill、参考规则与排盘脚本
-六爻知识库/                          六爻理论章节
-知识库/                              外应理论章节
-assets/                             展示页与阅读器资源
-index.html                          工作展示页
-reader.html                         理论电子书阅读器
+.agents/skills/liuyao-prediction/   统一 Agent Skill、推理手册与排盘脚本 (paipan.py)
+六爻知识库/                          六爻基础与进阶理论知识库 (00–05)
+知识库/                              外应核心理论与类象辞典 (00–02)
+assets/                             展示页与阅读器样式、脚本及重绘矢量图解
+index.html                          中文工作展示页
+en.html                             英文工作展示页
+reader.html                         Apple Books 风格纯阅读电子书
 ```
 
-## 阅读设计
+---
 
-在线内容以 HTML 文本呈现，并针对长文阅读设置合适的行宽、字号、留白与章节导航。阅读器支持明暗主题、字号调节、阅读进度和移动端目录。
+## 声明与边界
 
-## 说明
+> 本项目用于**传统文化知识整理与推理方法研究**，不构成医疗、法律、投资或其他现实决策建议。
 
-本仓库用于传统文化研究、知识整理与 Agent 推理流程实验，不构成医疗、法律、投资或其他现实决策建议。
-
-代码按仓库许可证发布；由第三方著作整理而来的文字，其相关权利仍归原作者与出版方所有。
+项目代码按 [MIT License](LICENSE) 开源；相关整理所涉第三方原著权利归原作者与出版方所有。

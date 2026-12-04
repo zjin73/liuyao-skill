@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>LIUYAO · A Structured Reasoning Experiment on Classical Divination</title>
+  <meta name="description" content="Distilling classical Six-Yao and Waiying treatises into a readable theory library, deterministic Python charting engine, and traceable Agent Skill.">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/showcase.css?v=elements-2">
+</head>
+<body class="showcase-page">
+  <div id="siteScrollProgress" class="site-scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="en.html" aria-label="LIUYAO Home">
+      <span class="wordmark-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>LIUYAO</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <a href="#idea">Idea</a>
+      <a href="#method">Method</a>
+      <a href="#work">System</a>
+      <a href="#usage">Usage Guide</a>
+      <a class="nav-lang" href="index.html">中文</a>
+      <a class="nav-star" href="https://github.com/zjin73/liuyao-skill" target="_blank" rel="noopener">☆ Star</a>
+      <a class="nav-reader" href="reader.html">Open Reader</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="heroFieldCanvas" aria-hidden="true"></canvas>
+      <div class="hero-copy" data-reveal>
+        <p class="eyebrow">A STRUCTURED REASONING EXPERIMENT</p>
+        <h1 id="hero-title">Turn Classical Experience<br>into Traceable Reasoning.</h1>
+        <p class="hero-lede">Rather than mirroring raw source books online, LIUYAO is a knowledge-engineering experiment: distilling classical Six-Yao and Waiying treatises into structured rules for human reading and deterministic Agent invocation.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="reader.html">Read Theory Library</a>
+          <a class="button button-secondary" href="https://github.com/zjin73/liuyao-skill" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </div>
+      <div class="hero-object" data-reveal>
+        <div class="elemental-field" aria-label="Dynamic visualization of the 64 hexagrams and natural elements">
+          <canvas id="stageCanvas" aria-hidden="true"></canvas>
+          <div class="elemental-caption">
+            <span class="elemental-eyebrow">THE BOOK OF CHANGES</span>
+            <strong id="hexagramName">Qian · Heaven (乾)</strong>
+            <span id="stageState">Heaven in motion · drifting clouds</span>
+          </div>
+          <div class="elemental-legend" aria-hidden="true"><span>Wind</span><span>Rain</span><span>Thunder</span><span>Light</span><span>Fire</span><span>Earth</span><span>Water</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="idea" class="statement section-rule" data-reveal>
+      <p class="section-label">01 · IDEA</p>
+      <p class="statement-text">What matters is not piling up anecdotes, but exposing the <span>decision criteria, validity boundaries, and execution order</span> hidden behind them.</p>
+    </section>
+
+    <section id="method" class="method section-rule">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">02 · METHOD</p>
+          <h2>From Treatises to Executable Knowledge</h2>
+        </div>
+        <p>Preserving classical terminology and historical nuance while decomposing inference into explicit, auditable steps—each conclusion maps back to a concrete rule or boundary condition.</p>
+      </div>
+
+      <div class="method-grid">
+        <article data-reveal>
+          <span class="method-index">I</span>
+          <h3>Literature Distillation</h3>
+          <p>Strips narrative repetition and distills foundational texts into structured overviews, terminology maps, equations, transformation rules, and domain taxonomies.</p>
+        </article>
+        <article data-reveal>
+          <span class="method-index">II</span>
+          <h3>Rule Alignment</h3>
+          <p>Enforces strict isolation between the Qualitative Outcome Layer (Ji-Xiong) and Detail Imagery Layer (Xiang-Yi), clarifying exact priority among Month, Day, and Moving lines.</p>
+        </article>
+        <article data-reveal>
+          <span class="method-index">III</span>
+          <h3>Agent Encapsulation</h3>
+          <p>Packages zero-dependency Python charting (<code>paipan.py</code>) with a mode-routed Agent Skill so models execute verifiable rules instead of guessing.</p>
+        </article>
+      </div>
+
+      <figure class="diagram-card" data-reveal>
+        <img src="assets/figures/theory-pipeline-en.svg" alt="Flowchart linking literature, knowledge layer, reasoning engine, and traceable explanation">
+        <figcaption>Knowledge is not a black-box verdict—it is a reproducible reasoning chain.</figcaption>
+      </figure>
+    </section>
+
+    <section id="work" class="work section-rule">
+      <div class="section-heading compact">
+        <div>
+          <p class="section-label">03 · SYSTEM</p>
+          <h2>Compact, Self-Contained Architecture</h2>
+        </div>
+      </div>
+
+      <div class="work-list">
+        <article class="work-row" data-reveal>
+          <span class="work-num">01</span>
+          <div>
+            <h3>Theory-First Online Reader</h3>
+            <p>Chapter-based HTML reading inspired by Apple Books, rendered in PingFang typography with crisp vector diagrams across Day, Sepia, and Night modes.</p>
+          </div>
+          <a href="reader.html">Read ↗</a>
+        </article>
+        <article class="work-row" data-reveal>
+          <span class="work-num">02</span>
+          <div>
+            <h3>Dual Knowledge Bases</h3>
+            <p>Liuyao focuses on deterministic Najia charting and IF-THEN pipelines; Waiying covers dynamic omens, dual-Taiji coordinates, and synergy arbitration.</p>
+          </div>
+          <a href="reader.html?doc=知识库%2F00_总纲与全书导览.md">Explore ↗</a>
+        </article>
+        <article class="work-row" data-reveal>
+          <span class="work-num">03</span>
+          <div>
+            <h3>Offline Agent Skill</h3>
+            <p>Standardizes input routing, Bagong calculation, rule filtering, and structured output with zero external API or package dependencies.</p>
+          </div>
+          <a href="https://github.com/zjin73/liuyao-skill/tree/main/.agents/skills/liuyao-prediction" target="_blank" rel="noopener">Code ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="usage" class="principles section-rule" data-reveal>
+      <div class="section-heading">
+        <div>
+          <p class="section-label">04 · USAGE GUIDE</p>
+          <h2>Step-by-Step Setup &amp; Invocation</h2>
+        </div>
+        <p>Mount the skill inside any coding agent workspace for offline AI-assisted inference, invoke the Python charting engine directly in your terminal, or read the distilled theory chapters online.</p>
+      </div>
+
+      <div class="guide-steps">
+        <article class="guide-step">
+          <div class="guide-step-head">
+            <span class="guide-step-num">STEP 01 · INSTALL SKILL</span>
+            <span class="guide-step-tag">Offline Ready</span>
+          </div>
+          <h3>Clone &amp; Mount the Agent Skill</h3>
+          <p>Clone the repository or copy <code>.agents/skills/liuyao-prediction/</code> into your workspace or global skills folder (compatible with Antigravity, Claude Code, Codex, and Cursor).</p>
+          <pre class="guide-code"><code>git clone https://github.com/zjin73/liuyao-skill.git
+# Copy into any workspace's .agents/skills/ directory
+cp -r liuyao-skill/.agents/skills/liuyao-prediction /your/project/.agents/skills/</code></pre>
+        </article>
+
+        <article class="guide-step">
+          <div class="guide-step-head">
+            <span class="guide-step-num">STEP 02 · AUTO ROUTING</span>
+            <span class="guide-step-tag">3 Modes</span>
+          </div>
+          <h3>Prompt Your Agent Naturally</h3>
+          <p>A single unified skill handles all workflows automatically: coin toss + date triggers <strong>Mode A (Pure Liuyao)</strong>; adding situational omens activates <strong>Mode B (Synergy)</strong>; interrupted casting routes to <strong>Mode C (Waiying Rapid)</strong>.</p>
+          <div class="guide-prompt">Example: "Mao month, Jiazi day, asking about partnership wealth. Lines bottom-to-top: 101O0X (thunder struck outside while casting). Run Mode B synergy analysis."</div>
+        </article>
+
+        <article class="guide-step">
+          <div class="guide-step-head">
+            <span class="guide-step-num">STEP 03 · CLI &amp; JSON</span>
+            <span class="guide-step-tag">Python 3 Stdlib</span>
+          </div>
+          <h3>Invoke Deterministic Charting via CLI</h3>
+          <p>Agents call <code>paipan.py</code> automatically in Step 1, or you can invoke it standalone. Pass six lines bottom-to-top via <code>--yaos</code> (<code>1/0/O/X</code> or Chinese tokens), plus <code>--json</code> for structured output.</p>
+          <pre class="guide-code"><code>python3 .agents/skills/liuyao-prediction/scripts/paipan.py \
+  --yaos 101O0X \
+  --month 卯 \
+  --day 甲子 \
+  --yongshen 妻财</code></pre>
+        </article>
+
+        <article class="guide-step">
+          <div class="guide-step-head">
+            <span class="guide-step-num">STEP 04 · TRACE &amp; READ</span>
+            <span class="guide-step-tag">L1 ⊥ L2</span>
+          </div>
+          <h3>Execute Isolated Reasoning &amp; Local Preview</h3>
+          <p>After computing Eight-Palace Shi/Ying, Fu-Shen, Xunkong, Dark-Move, and Disaster signals, inference enforces strict Outcome-vs-Imagery layer separation. Serve the site locally anytime with Python:</p>
+          <pre class="guide-code"><code>python3 -m http.server 8000
+# Open http://localhost:8000/en.html or /reader.html</code></pre>
+        </article>
+      </div>
+
+      <div class="disclaimer-banner">
+        <p><strong>Research &amp; Responsible Use Notice:</strong> This project is intended for traditional cultural knowledge organization and reasoning methodology research, and does not constitute medical, legal, investment, or other real-world decision-making advice.</p>
+        <a class="button button-secondary" href="index.html">切换中文版 ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>LIUYAO</strong>
+      <p>Traditional knowledge, structured for reading and reasoning.</p>
+    </div>
+    <div class="footer-links">
+      <a href="reader.html">Reader</a>
+      <a href="index.html">中文</a>
+      <a href="https://github.com/zjin73/liuyao-skill" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+  <script src="assets/js/showcase.js?v=hexagrams-2"></script>
+  <script src="assets/js/elements.js?v=2"></script>
+</body>
+</html>

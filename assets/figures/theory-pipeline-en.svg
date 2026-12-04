@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 260" role="img" aria-labelledby="title desc">
+  <title id="title">Knowledge &amp; Reasoning Pipeline</title>
+  <desc id="desc">Classical source literature is distilled into structured rules, executed deterministically by an Agent Skill, and returned as a traceable explanation.</desc>
+  <defs>
+    <style>
+      .box{fill:#f5f3ee;stroke:#d8d3ca;stroke-width:1.2}.label{font:600 18px 'PingFang SC','SF Pro Text',sans-serif;fill:#1d1d1f}.sub{font:400 12px 'PingFang SC','SF Pro Text',sans-serif;fill:#77736d}.num{font:italic 18px Georgia,serif;fill:#8f3f2f}.line{stroke:#a7a198;stroke-width:1.2;fill:none}.dot{fill:#8f3f2f}
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#a7a198"/></marker>
+  </defs>
+  <path class="line" marker-end="url(#arrow)" d="M238 130H292"/>
+  <path class="line" marker-end="url(#arrow)" d="M504 130H558"/>
+  <path class="line" marker-end="url(#arrow)" d="M770 130H824"/>
+  <rect class="box" x="26" y="55" width="212" height="150" rx="18"/>
+  <rect class="box" x="292" y="55" width="212" height="150" rx="18"/>
+  <rect class="box" x="558" y="55" width="212" height="150" rx="18"/>
+  <rect class="box" x="824" y="55" width="210" height="150" rx="18"/>
+  <text class="num" x="50" y="88">I</text><circle class="dot" cx="214" cy="80" r="3"/>
+  <text class="label" x="50" y="127">Literature</text><text class="sub" x="50" y="153">Treatises · Lectures · Notes</text><text class="sub" x="50" y="175">Preserve sources &amp; context</text>
+  <text class="num" x="316" y="88">II</text><circle class="dot" cx="480" cy="80" r="3"/>
+  <text class="label" x="316" y="127">Knowledge</text><text class="sub" x="316" y="153">Glossary · Formulas · Rules</text><text class="sub" x="316" y="175">Deduplicated &amp; aligned</text>
+  <text class="num" x="582" y="88">III</text><circle class="dot" cx="746" cy="80" r="3"/>
+  <text class="label" x="582" y="127">Reasoning</text><text class="sub" x="582" y="153">Charting · Routing · Filter</text><text class="sub" x="582" y="175">Deterministic execution</text>
+  <text class="num" x="848" y="88">IV</text><circle class="dot" cx="1010" cy="80" r="3"/>
+  <text class="label" x="848" y="127">Explanation</text><text class="sub" x="848" y="153">Verdict · Evidence · Limits</text><text class="sub" x="848" y="175">Readable &amp; auditable</text>
+</svg>
