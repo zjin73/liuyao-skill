@@ -53,7 +53,7 @@
       }
       const resolved = resolveRelativePath(baseDocPath, href);
       if (/\.pdf$/i.test(resolved)) {
-        return `<a href="reader.html?pdf=${encodeURIComponent(resolved)}" data-reader-pdf="${escapeHtml(resolved)}">${label}</a>`;
+        return `<span class="source-title">${label}</span>`;
       }
       if (/\.md$/i.test(resolved)) {
         return `<a href="reader.html?doc=${encodeURIComponent(resolved)}" data-reader-doc="${escapeHtml(resolved)}">${label}</a>`;
