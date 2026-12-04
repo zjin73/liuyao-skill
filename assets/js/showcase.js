@@ -209,8 +209,6 @@
       minNodes: 18, density: 54, speed: .12, linkDistance: 130,
       nodeColor: 'rgba(26,115,232,.20)', lineColor: (alpha) => `rgba(26,115,232,${alpha * .075})`
     });
-    createHexagramField(document.getElementById('stageCanvas'));
-    cycleStageState();
     bindScrollEffects();
   });
 })();

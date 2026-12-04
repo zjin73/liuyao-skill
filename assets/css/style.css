@@ -76,8 +76,11 @@ img { display: block; max-width: 100%; }
 .reader-brand { grid-column: 2; font-size: 12px; font-weight: 650; letter-spacing: .18em; }
 .reader-brand small { margin-left: 7px; color: var(--reader-soft); font-size: 11px; font-weight: 400; letter-spacing: .05em; }
 .reader-home-actions { grid-column: 1; display: flex; align-items: center; gap: 7px; }
-.reader-home, .reader-star { display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 11px; border: 1px solid var(--reader-line); border-radius: 999px; color: var(--reader-soft); font-size: 11px; transition: background .2s ease, color .2s ease; }
-.reader-home:hover, .reader-star:hover { background: var(--reader-line); color: var(--reader-ink); }
+.reader-home, .reader-star { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 15px; border: 1px solid var(--reader-line); border-radius: 999px; color: var(--reader-soft); font-size: 12px; transition: background .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease; }
+.reader-home { color: #fff; background: #1a73e8; border-color: #1a73e8; font-weight: 600; box-shadow: 0 4px 14px rgba(26,115,232,.19); }
+.reader-home::first-letter { font-size: 17px; }
+.reader-home:hover { color: #fff; background: #135bb9; transform: translateX(-5px); box-shadow: 0 8px 20px rgba(26,115,232,.28); }
+.reader-star:hover { background: var(--reader-line); color: var(--reader-ink); }
 .reader-controls { grid-column: 3; display: flex; justify-content: flex-end; gap: 5px; }
 .icon-button, .text-control { width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: var(--reader-soft); }
 .icon-button:hover, .text-control:hover { background: var(--reader-line); color: var(--reader-ink); }
@@ -176,7 +179,7 @@ img { display: block; max-width: 100%; }
   .site-footer { flex-direction: column; }
   .reader-header { padding: 0 12px; }
   .reader-brand small { display: none; }
-  .reader-home { display: none; }
+  .reader-home { display: inline-flex; padding: 0 10px; font-size: 11px; }
   .reader-star { height: 30px; padding: 0 9px; }
   .text-control { display: none; }
   .book-page { width: calc(100% - 34px); padding-top: 65px; }

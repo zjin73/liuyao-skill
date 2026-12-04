@@ -8,7 +8,7 @@
   <meta name="description" content="将六爻与外应文献整理为可检索、可解释、可复用的知识结构，并封装为 Agent Skill。">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/showcase.css">
+  <link rel="stylesheet" href="assets/css/showcase.css?v=elements-1">
 </head>
 <body class="showcase-page">
   <div id="siteScrollProgress" class="site-scroll-progress" aria-hidden="true"></div>
@@ -39,26 +39,14 @@
         </div>
       </div>
       <div class="hero-object" data-reveal>
-        <div class="obsidian-stage" aria-label="知识推理动态舞台">
-          <div class="stage-bar">
-            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="stage-label">reasoning.pipeline</span>
-            <span class="stage-live"><i></i> LIVE</span>
+        <div class="elemental-field" aria-label="六十四卦与风雨雷电火土水动态变换">
+          <canvas id="stageCanvas" aria-hidden="true"></canvas>
+          <div class="elemental-caption">
+            <span class="elemental-eyebrow">THE BOOK OF CHANGES</span>
+            <strong id="hexagramName">乾 · 为天</strong>
+            <span id="stageState">天行健 · 六爻流转</span>
           </div>
-          <div class="stage-visual">
-            <canvas id="stageCanvas" aria-hidden="true"></canvas>
-            <div class="stage-center">
-              <span>LIUYAO</span>
-              <strong class="yin-yang-mark">☯</strong>
-              <small>六十四卦 · 阴阳流转</small>
-            </div>
-          </div>
-          <div class="stage-foot">
-            <span><i class="legend-source"></i>阳爻</span>
-            <span><i class="legend-rule"></i>阴爻</span>
-            <span><i class="legend-output"></i>平衡</span>
-            <b id="stageState">阴阳流转</b>
-          </div>
+          <div class="elemental-legend" aria-hidden="true"><span>风</span><span>雨</span><span>雷</span><span>电</span><span>火</span><span>土</span><span>水</span></div>
         </div>
       </div>
     </section>
@@ -159,6 +147,7 @@
       <a href="https://github.com/zjin73/liuyao-skill" target="_blank" rel="noopener">GitHub</a>
     </div>
   </footer>
-  <script src="assets/js/showcase.js"></script>
+  <script src="assets/js/showcase.js?v=hexagrams-2"></script>
+  <script src="assets/js/elements.js?v=1"></script>
 </body>
 </html>
