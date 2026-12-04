@@ -79,12 +79,128 @@
     window.addEventListener('resize', onResize, { passive: true });
   }
 
+  function createHexagramField(canvas) {
+    if (!canvas) return;
+    let scene;
+    let frame = 0;
+    const rings = [16, 20, 28];
+    const blue = [91, 165, 255];
+    const violet = [170, 124, 255];
+
+    function reset() {
+      scene = fitCanvas(canvas);
+    }
+
+    function drawLine(ctx, x, y, width, isYang, alpha, color) {
+      ctx.strokeStyle = 'rgba(' + color.join(',') + ',' + alpha + ')';
+      ctx.lineWidth = 1.25;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      if (isYang) {
+        ctx.moveTo(x - width / 2, y);
+        ctx.lineTo(x + width / 2, y);
+      } else {
+        const gap = width * .23;
+        ctx.moveTo(x - width / 2, y);
+        ctx.lineTo(x - gap / 2, y);
+        ctx.moveTo(x + gap / 2, y);
+        ctx.lineTo(x + width / 2, y);
+      }
+      ctx.stroke();
+    }
+
+    function drawHexagram(ctx, x, y, size, value, alpha, angle) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      const spacing = size * .19;
+      for (let line = 0; line < 6; line++) {
+        const isYang = Boolean(value & (1 << line));
+        drawLine(ctx, 0, (2.5 - line) * spacing, size, isYang, alpha, isYang ? blue : violet);
+      }
+      ctx.restore();
+    }
+
+    function draw(time) {
+      const ctx = scene.ctx;
+      const width = scene.width;
+      const height = scene.height;
+      ctx.clearRect(0, 0, width, height);
+      const cx = width / 2;
+      const cy = height / 2;
+      const minSide = Math.min(width, height);
+      const baseRadius = minSide * .285;
+      const ringGap = minSide * .105;
+      const duration = 3200;
+      const step = Math.floor(time / duration);
+      const phase = (time % duration) / duration;
+      const ease = phase * phase * (3 - 2 * phase);
+      let itemIndex = 0;
+
+      rings.forEach((count, ringIndex) => {
+        const radius = baseRadius + ringIndex * ringGap;
+        const direction = ringIndex % 2 ? -1 : 1;
+        const rotation = reduceMotion ? 0 : time * .000035 * direction * (1 + ringIndex * .18);
+        const size = Math.max(10, Math.min(17, radius * .075));
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(91,165,255,' + (.06 + ringIndex * .018) + ')';
+        ctx.lineWidth = .7;
+        ctx.stroke();
+
+        for (let i = 0; i < count; i++, itemIndex++) {
+          const angle = (i / count) * Math.PI * 2 + rotation - Math.PI / 2;
+          const x = cx + Math.cos(angle) * radius;
+          const y = cy + Math.sin(angle) * radius;
+          const currentValue = (itemIndex + step) % 64;
+          const nextValue = (itemIndex + step + 1) % 64;
+          const focusDistance = (itemIndex - step * 3 + 6400) % 64;
+          const glow = focusDistance < 5 ? .2 : 0;
+          drawHexagram(ctx, x, y, size, currentValue, (1 - ease) * (.34 + glow), angle + Math.PI / 2);
+          drawHexagram(ctx, x, y, size, nextValue, ease * (.34 + glow), angle + Math.PI / 2);
+        }
+      });
+
+      const pulse = reduceMotion ? 1 : .5 + .5 * Math.sin(time * .0017);
+      const gradient = ctx.createRadialGradient(cx, cy, minSide * .17, cx, cy, minSide * .36);
+      gradient.addColorStop(0, 'rgba(91,165,255,' + (.035 + pulse * .025) + ')');
+      gradient.addColorStop(1, 'rgba(91,165,255,0)');
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(cx, cy, minSide * .36, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (!reduceMotion) frame = requestAnimationFrame(draw);
+    }
+
+    reset();
+    draw(0);
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(frame);
+      reset();
+      draw(0);
+    }, { passive: true });
+  }
+
   function cycleStageState() {
     const state = document.getElementById('stageState');
     if (!state || reduceMotion) return;
-    const labels = ['STRUCTURING', 'ALIGNING RULES', 'TRACING LOGIC', 'EXPLAINING'];
+    const labels = ['阴阳流转', '八卦相荡', '六爻成象', '六十四卦'];
     let index = 0;
     window.setInterval(() => { index = (index + 1) % labels.length; state.textContent = labels[index]; }, 2200);
+  }
+
+  function bindScrollEffects() {
+    const progress = document.getElementById('siteScrollProgress');
+    if (!progress) return;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -93,10 +209,8 @@
       minNodes: 18, density: 54, speed: .12, linkDistance: 130,
       nodeColor: 'rgba(26,115,232,.20)', lineColor: (alpha) => `rgba(26,115,232,${alpha * .075})`
     });
-    createNetwork(document.getElementById('stageCanvas'), {
-      minNodes: 30, density: 18, speed: .22, linkDistance: 115,
-      nodeColor: 'rgba(91,165,255,.82)', lineColor: (alpha) => `rgba(91,165,255,${alpha * .25})`
-    });
+    createHexagramField(document.getElementById('stageCanvas'));
     cycleStageState();
+    bindScrollEffects();
   });
 })();

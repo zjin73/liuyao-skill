@@ -13,6 +13,8 @@
 
 <sub>Traditional knowledge · structured for reading, reasoning, and review</sub>
 
+**English** · [简体中文](README.zh-CN.md) · [Interactive Showcase ↗](https://zjin73.github.io/liuyao-skill/) · [Pure Reader ↗](https://zjin73.github.io/liuyao-skill/reader.html)
+
 </div>
 
 ---
