@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" role="img" aria-labelledby="layerTitle layerDesc">
+  <title id="layerTitle">吉凶定性层与应期细节层隔离公理图</title>
+  <desc id="layerDesc">严格隔离吉凶判断的极简输入集合与应期细节的全量象意集合，杜绝用六神或神煞篡改吉凶定性。</desc>
+  <defs>
+    <style>
+      .card{fill:#fbfaf7;stroke:#d8d3ca;stroke-width:1.3}
+      .darkcard{fill:#f5f3ee;stroke:#8f3f2f;stroke-width:1.4}
+      .title{font:600 18px 'PingFang SC','Noto Sans CJK SC',sans-serif;fill:#1d1d1f}
+      .kicker{font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;fill:#8f3f2f}
+      .body{font:400 13.5px 'PingFang SC','Noto Sans CJK SC',sans-serif;fill:#3b3834}
+      .muted{font:400 12.5px 'PingFang SC','Noto Sans CJK SC',sans-serif;fill:#64615c}
+      .ban{font:600 12.5px 'PingFang SC','Noto Sans CJK SC',sans-serif;fill:#8f3f2f}
+      .wall{stroke:#8f3f2f;stroke-width:2;stroke-dasharray:6 5}
+    </style>
+  </defs>
+
+  <!-- Left Column: Layer 1 -->
+  <rect class="darkcard" x="24" y="24" width="420" height="292" rx="18"/>
+  <text class="kicker" x="52" y="58">LAYER 01 · QUALITATIVE TRUTH SET</text>
+  <text class="title" x="52" y="88">吉凶定性层（极简集合）</text>
+  <line x1="52" y1="104" x2="416" y2="104" stroke="#d8d3ca"/>
+  <text class="body" x="52" y="132">• 合法要素：月令 ＋ 日令 ＋ 主卦 ＋ 变卦动爻</text>
+  <text class="body" x="52" y="160">• 伏神条件：仅用神不上卦且日月无时启用</text>
+  <text class="body" x="52" y="188">• 时态模型：静态定格于起卦瞬间，决断成败吉凶</text>
+  <rect x="52" y="210" width="364" height="82" rx="12" fill="#efe3dc" stroke="rgba(143,63,47,.28)"/>
+  <text class="ban" x="68" y="236">严格禁用以下要素参与吉凶生克：</text>
+  <text class="muted" x="68" y="260">月墓 · 月绊 · 日休囚 · 三刑六害 · 三会半合</text>
+  <text class="muted" x="68" y="280">六神（除玄武隐念警报） · 变卦静爻 · 纳音星煞</text>
+
+  <!-- Center Wall -->
+  <line class="wall" x1="490" y1="30" x2="490" y2="310"/>
+  <rect x="444" y="140" width="92" height="52" rx="26" fill="#1d1d1f"/>
+  <text x="490" y="162" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="12" font-weight="600" fill="#ffffff">单向隔离</text>
+  <text x="490" y="180" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#d8d3ca">L1 ⊥ L2</text>
+
+  <!-- Right Column: Layer 2 -->
+  <rect class="card" x="536" y="24" width="420" height="292" rx="18"/>
+  <text class="kicker" x="564" y="58" fill="#1a73e8">LAYER 02 · TIMING &amp; IMAGERY SET</text>
+  <text class="title" x="564" y="88">应期与细节层面（全量集合）</text>
+  <line x1="564" y1="104" x2="928" y2="104" stroke="#d8d3ca"/>
+  <text class="body" x="564" y="132">• 先决约束：必须服从吉凶层结论（吉断吉应）</text>
+  <text class="body" x="564" y="160">• 放开要素：年月日全值、变卦全静爻、全部藏爻</text>
+  <text class="body" x="564" y="188">• 象意工具：六神、十二长生、13星煞、刑害、纳音</text>
+  <rect x="564" y="210" width="364" height="82" rx="12" fill="#f5f3ee" stroke="#d8d3ca"/>
+  <text class="body" font-weight="600" x="580" y="236">时间尺度与外应融合：</text>
+  <text class="muted" x="580" y="260">短事日转 · 常事月转 · 长事太岁 · 盯面不盯点</text>
+  <text class="muted" x="580" y="280">叠加外应坐宫方位与生活常理，细化人象与落地建议</text>
+</svg>

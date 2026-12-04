@@ -58,8 +58,8 @@ The online reader deliberately removes the feeling of browsing repository files:
 **在线阅读体验：**章节化排版、苹方优先的界面字体、明暗主题、阅读进度与字号调节。桌面与移动端均有明显的返回主页入口。
 
 - chapter-based HTML reading instead of embedded PDFs;
-- quiet typography, controlled line length, and generous spacing;
-- light/dark themes, font-size controls, progress, and chapter navigation;
+- Apple Books–inspired typography (`PingFang SC`), controlled line length, and generous spacing;
+- crisp vector-regenerated theory diagrams (`assets/figures/*.svg`) paired with Day / Sepia / Night themes;
 - no case index, raw-file controls, source downloads, or development code in the reading view.
 
 **[Open the reader →](https://zjin73.github.io/liuyao-skill/reader.html)**

@@ -10,6 +10,10 @@
   --dark-paper: #181716;
   --dark-raised: #211f1d;
   --dark-ink: #ebe7df;
+  --sepia-paper: #f6efe0;
+  --sepia-raised: #ede4cf;
+  --sepia-ink: #2c241b;
+  --sepia-soft: #6b5e50;
   --sans: "PingFang SC", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
   --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
   --max: 1180px;

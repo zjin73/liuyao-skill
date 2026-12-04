@@ -43,6 +43,13 @@
       return `@@CODE_${idx}@@`;
     });
 
+    out = out.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, rawSrc) => {
+      const resolved = resolveRelativePath(baseDocPath, rawSrc.trim());
+      const srcUrl = /^(https?:)/.test(rawSrc.trim()) ? rawSrc.trim() : encodeRepoPath(resolved);
+      const safeAlt = alt || '';
+      return `<img class="ebook-inline-img" src="${srcUrl}" alt="${safeAlt}" loading="lazy">`;
+    });
+
     out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, rawHref) => {
       const href = rawHref.trim();
       if (/^(https?:|mailto:)/.test(href)) {
@@ -129,6 +136,19 @@
       // Horizontal rule
       if (/^(-{3,}|\*{3,})$/.test(trimmed)) {
         html.push('<hr>');
+        i++;
+        continue;
+      }
+
+      // Standalone figure image: ![alt](src)
+      const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+      if (imgMatch) {
+        const altText = imgMatch[1].trim();
+        const rawSrc = imgMatch[2].trim();
+        const resolved = resolveRelativePath(baseDocPath, rawSrc);
+        const srcUrl = /^(https?:)/.test(rawSrc) ? rawSrc : encodeRepoPath(resolved);
+        const caption = altText ? `<figcaption>${escapeHtml(altText)}</figcaption>` : '';
+        html.push(`<figure class="ebook-figure"><div class="ebook-figure-canvas"><img src="${srcUrl}" alt="${escapeHtml(altText)}" loading="lazy"></div>${caption}</figure>`);
         i++;
         continue;
       }

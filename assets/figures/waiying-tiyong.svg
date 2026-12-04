@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" role="img" aria-labelledby="wyTitle wyDesc">
+  <title id="wyTitle">外应预测学双太极坐标与六爻协同路由图</title>
+  <desc id="wyDesc">说明纯六爻、六爻+外应协同、纯外应速断三模式路由，以及外应中理大于象与日干/年命双太极校验规则。</desc>
+  <defs>
+    <style>
+      .card{fill:#fbfaf7;stroke:#d8d3ca;stroke-width:1.2}
+      .accent{fill:#efe3dc;stroke:#8f3f2f;stroke-width:1.3}
+      .hdr{font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;fill:#8f3f2f}
+      .t{font:600 16px 'PingFang SC','Noto Sans CJK SC',sans-serif;fill:#1d1d1f}
+      .sub{font:400 13px 'PingFang SC','Noto Sans CJK SC',sans-serif;fill:#4a4742}
+      .muted{font:400 12px 'PingFang SC','Noto Sans CJK SC',sans-serif;fill:#64615c}
+      .line{stroke:#a7a198;stroke-width:1.4;fill:none}
+    </style>
+    <marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L10 5L0 9z" fill="#8f3f2f"/>
+    </marker>
+  </defs>
+
+  <!-- Left: 3 Modes -->
+  <rect class="card" x="20" y="22" width="290" height="296" rx="18"/>
+  <text class="hdr" x="44" y="50">UNIFIED MODE ROUTING</text>
+  <text class="t" x="44" y="78">统一体用三选一路由</text>
+
+  <rect x="44" y="98" width="242" height="58" rx="10" fill="#f5f3ee" stroke="#d8d3ca"/>
+  <text class="t" font-size="14" x="58" y="122">模式 A · 纯六爻（默认）</text>
+  <text class="muted" x="58" y="143">无现场外应 → 严格走六爻流水线</text>
+
+  <rect class="accent" x="44" y="170" width="242" height="62" rx="10"/>
+  <text class="t" font-size="14" x="58" y="194">模式 B · 六爻 + 外应协同</text>
+  <text class="muted" x="58" y="216">卦内两可处以外应挂钩与常理仲裁</text>
+
+  <rect x="44" y="246" width="242" height="54" rx="10" fill="#f5f3ee" stroke="#d8d3ca"/>
+  <text class="t" font-size="14" x="58" y="270">模式 C · 强外应打断速断</text>
+  <text class="muted" x="58" y="290">打断绝不重摇 → 依外应 6 步直断</text>
+
+  <!-- Arrows -->
+  <path class="line" marker-end="url(#arG)" d="M310 170 H352"/>
+
+  <!-- Middle: Dual Taiji Coordinates -->
+  <rect class="card" x="356" y="22" width="300" height="296" rx="18"/>
+  <text class="hdr" x="380" y="50">DUAL TAIJI COORDINATES</text>
+  <text class="t" x="380" y="78">双太极坐标与挂钩律</text>
+
+  <rect x="380" y="98" width="252" height="86" rx="10" fill="#f5f3ee" stroke="#d8d3ca"/>
+  <text class="t" font-size="14" x="394" y="122">公共太极（日柱干支）</text>
+  <text class="sub" x="394" y="144">日干为求测人（上/外/灵性）</text>
+  <text class="sub" x="394" y="166">日建统摄六亲、神煞、旬空、日破</text>
+
+  <rect x="380" y="198" width="252" height="98" rx="10" fill="#efe3dc" stroke="rgba(143,63,47,.3)"/>
+  <text class="t" font-size="14" x="394" y="222">个人太极（年命地支）</text>
+  <text class="sub" x="394" y="244">一律看年支五行，不以年干查长生</text>
+  <text class="muted" x="394" y="266">须与年命、姓氏、坐宫、主动触发</text>
+  <text class="muted" x="394" y="284">形成真实挂钩（买帽子原则）方取应</text>
+
+  <!-- Arrows -->
+  <path class="line" marker-end="url(#arG)" d="M656 170 H698"/>
+
+  <!-- Right: Hierarchy Principle -->
+  <rect class="card" x="702" y="22" width="258" height="296" rx="18"/>
+  <text class="hdr" x="726" y="50">AXIOM HIERARCHY</text>
+  <text class="t" x="726" y="78">外应第一铁律：理大于象</text>
+
+  <text class="sub" font-weight="600" x="726" y="116">1. 理（自然与物理常识）</text>
+  <text class="muted" x="726" y="138">违背生活物理常理即为假象</text>
+
+  <text class="sub" font-weight="600" x="726" y="172">2. 象（本质功用先于形状）</text>
+  <text class="muted" x="726" y="194">动应＞静应 · 有生命＞无生命</text>
+
+  <text class="sub" font-weight="600" x="726" y="228">3. 数（常理区间定应期数量）</text>
+  <text class="muted" x="726" y="250">两点定线，三点定面多象互证</text>
+
+  <text class="muted" x="726" y="294">外应与六爻互证不冲突、有理有据</text>
+</svg>

@@ -100,15 +100,16 @@
     closeCatalog();
 
     el('readerDocTitle').textContent = item.title;
+    const chapterMeta = el('readerChapterNum');
+    if (chapterMeta) chapterMeta.textContent = `${item.group} · 第 ${index + 1} / ${allItems.length} 章`;
     el('readerSummary').textContent = item.summary;
     document.title = `${item.title} · LIUYAO`;
 
     const content = el('readerContent');
     content.innerHTML = '<p class="loading-copy">正在展开章节……</p>';
     try {
-      const response = await fetch(encodePath(item.path), { cache: 'no-cache' });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const markdown = prepareReadingMarkdown(await response.text(), item);
+      const rawMarkdown = await window.LiuyaoMarkdown.loadDocText(item.path);
+      const markdown = prepareReadingMarkdown(rawMarkdown, item);
       content.innerHTML = window.LiuyaoMarkdown.renderMarkdown(markdown, item.path);
       content.querySelectorAll('a[data-reader-doc]').forEach((link) => {
         const target = link.getAttribute('data-reader-doc');
@@ -159,14 +160,20 @@
     localStorage.setItem('liuyao-reader-size', String(clamped));
   }
 
+  const THEMES = ['light', 'sepia', 'dark'];
+  const THEME_LABELS = { light: '☀', sepia: '◔', dark: '☾' };
+
   function applyTheme(theme) {
-    document.body.dataset.theme = theme;
-    localStorage.setItem('liuyao-reader-theme', theme);
+    const valid = THEMES.includes(theme) ? theme : 'light';
+    document.body.dataset.theme = valid;
+    const toggle = el('themeToggle');
+    if (toggle) toggle.textContent = THEME_LABELS[valid] || '◐';
+    localStorage.setItem('liuyao-reader-theme', valid);
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     const storedSize = Number(localStorage.getItem('liuyao-reader-size')) || 19;
-    const storedTheme = localStorage.getItem('liuyao-reader-theme') || 'light';
+    const storedTheme = localStorage.getItem('liuyao-reader-theme') || 'sepia';
     applyFontSize(storedSize);
     applyTheme(storedTheme);
 
@@ -176,7 +183,10 @@
     el('sidebarBackdrop').addEventListener('click', closeCatalog);
     el('fontDecrease').addEventListener('click', () => applyFontSize((Number(localStorage.getItem('liuyao-reader-size')) || 19) - 1));
     el('fontIncrease').addEventListener('click', () => applyFontSize((Number(localStorage.getItem('liuyao-reader-size')) || 19) + 1));
-    el('themeToggle').addEventListener('click', () => applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark'));
+    el('themeToggle').addEventListener('click', () => {
+      const idx = THEMES.indexOf(document.body.dataset.theme);
+      applyTheme(THEMES[(idx + 1) % THEMES.length]);
+    });
     el('prevChapter').addEventListener('click', () => openChapter(activeIndex - 1, true));
     el('nextChapter').addEventListener('click', () => openChapter(activeIndex + 1, true));
     window.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeCatalog(); });

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" role="img" aria-labelledby="bnTitle bnDesc">
+  <title id="bnTitle">八宫六十四卦世应演进与浑天甲子纳支表</title>
+  <desc id="bnDesc">展示一宫八卦从本宫六冲到一至五世、游魂、归魂的世应排布规律，以及八经卦内外盘纳地支对照。</desc>
+  <defs>
+    <style>
+      .bg{fill:#fbfaf7;stroke:#d8d3ca;stroke-width:1.2}
+      .hdr{font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;fill:#8f3f2f}
+      .h2{font:600 17px 'PingFang SC','Noto Sans CJK SC',sans-serif;fill:#1d1d1f}
+      .cell{fill:#f5f3ee;stroke:#d8d3ca;stroke-width:1}
+      .cellHi{fill:#efe3dc;stroke:#8f3f2f;stroke-width:1.2}
+      .t{font:600 13px 'PingFang SC','Noto Sans CJK SC',sans-serif;fill:#1d1d1f}
+      .sub{font:400 11.5px 'PingFang SC','Noto Sans CJK SC',sans-serif;fill:#64615c}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#8f3f2f}
+    </style>
+  </defs>
+
+  <!-- Top Section: 8-Palace Shi-Ying Progression -->
+  <rect class="bg" x="20" y="18" width="940" height="154" rx="16"/>
+  <text class="hdr" x="42" y="45">BAGONG EVOLUTION · 八宫世应序位公式（应位 = ((世 + 2) mod 6) + 1）</text>
+
+  <g transform="translate(42,62)">
+    <rect class="cellHi" x="0" y="0" width="104" height="88" rx="10"/>
+    <text class="t" x="52" y="28" text-anchor="middle">0 · 本宫纯卦</text>
+    <text class="mono" x="52" y="50" text-anchor="middle">六世 / 三应</text>
+    <text class="sub" x="52" y="72" text-anchor="middle">性质：六冲卦</text>
+
+    <rect class="cell" x="112" y="0" width="104" height="88" rx="10"/>
+    <text class="t" x="164" y="28" text-anchor="middle">1 · 初爻变</text>
+    <text class="mono" x="164" y="50" text-anchor="middle">一世 / 四应</text>
+    <text class="sub" x="164" y="72" text-anchor="middle">内卦初动</text>
+
+    <rect class="cell" x="224" y="0" width="104" height="88" rx="10"/>
+    <text class="t" x="276" y="28" text-anchor="middle">2 · 二爻变</text>
+    <text class="mono" x="276" y="50" text-anchor="middle">二世 / 五应</text>
+    <text class="sub" x="276" y="72" text-anchor="middle">内卦中变</text>
+
+    <rect class="cell" x="336" y="0" width="104" height="88" rx="10"/>
+    <text class="t" x="388" y="28" text-anchor="middle">3 · 三爻变</text>
+    <text class="mono" x="388" y="50" text-anchor="middle">三世 / 六应</text>
+    <text class="sub" x="388" y="72" text-anchor="middle">天地交界</text>
+
+    <rect class="cell" x="448" y="0" width="104" height="88" rx="10"/>
+    <text class="t" x="500" y="28" text-anchor="middle">4 · 四爻变</text>
+    <text class="mono" x="500" y="50" text-anchor="middle">四世 / 初应</text>
+    <text class="sub" x="500" y="72" text-anchor="middle">外卦初起</text>
+
+    <rect class="cell" x="560" y="0" width="104" height="88" rx="10"/>
+    <text class="t" x="612" y="28" text-anchor="middle">5 · 五爻变</text>
+    <text class="mono" x="612" y="50" text-anchor="middle">五世 / 二应</text>
+    <text class="sub" x="612" y="72" text-anchor="middle">尊位之变</text>
+
+    <rect class="cellHi" x="672" y="0" width="104" height="88" rx="10"/>
+    <text class="t" x="724" y="28" text-anchor="middle">6 · 四爻反</text>
+    <text class="mono" x="724" y="50" text-anchor="middle">四世 / 初应</text>
+    <text class="sub" x="724" y="72" text-anchor="middle">性质：游魂卦</text>
+
+    <rect class="cellHi" x="784" y="0" width="112" height="88" rx="10"/>
+    <text class="t" x="840" y="28" text-anchor="middle">7 · 内全反</text>
+    <text class="mono" x="840" y="50" text-anchor="middle">三世 / 六应</text>
+    <text class="sub" x="840" y="72" text-anchor="middle">性质：归魂卦</text>
+  </g>
+
+  <!-- Bottom Section: Najia Earth Branches -->
+  <rect class="bg" x="20" y="190" width="940" height="182" rx="16"/>
+  <text class="hdr" x="42" y="217">NAJIA EARTH BRANCHES · 浑天甲子装地支表（阳顺隔位，阴逆隔位）</text>
+
+  <g transform="translate(42,236)">
+    <!-- 4 Yang Trigrams -->
+    <rect class="cell" x="0" y="0" width="214" height="54" rx="10"/>
+    <text class="t" x="14" y="23">乾 ☰（金）· 阳顺</text>
+    <text class="sub" x="14" y="42">内 子寅辰 ｜ 外 午申戌</text>
+
+    <rect class="cell" x="226" y="0" width="214" height="54" rx="10"/>
+    <text class="t" x="240" y="23">震 ☳（木）· 随乾</text>
+    <text class="sub" x="240" y="42">内 子寅辰 ｜ 外 午申戌</text>
+
+    <rect class="cell" x="452" y="0" width="214" height="54" rx="10"/>
+    <text class="t" x="466" y="23">坎 ☵（水）· 阳顺</text>
+    <text class="sub" x="466" y="42">内 寅辰午 ｜ 外 申戌子</text>
+
+    <rect class="cell" x="678" y="0" width="218" height="54" rx="10"/>
+    <text class="t" x="692" y="23">艮 ☶（土）· 阳顺</text>
+    <text class="sub" x="692" y="42">内 辰午申 ｜ 外 戌子寅</text>
+
+    <!-- 4 Yin Trigrams -->
+    <rect class="cell" x="0" y="66" width="214" height="54" rx="10"/>
+    <text class="t" x="14" y="89">坤 ☷（土）· 阴逆</text>
+    <text class="sub" x="14" y="108">内 未巳卯 ｜ 外 丑亥酉</text>
+
+    <rect class="cell" x="226" y="66" width="214" height="54" rx="10"/>
+    <text class="t" x="240" y="89">巽 ☴（木）· 阴逆</text>
+    <text class="sub" x="240" y="108">内 丑亥酉 ｜ 外 未巳卯</text>
+
+    <rect class="cell" x="452" y="66" width="214" height="54" rx="10"/>
+    <text class="t" x="466" y="89">离 ☲（火）· 阴逆</text>
+    <text class="sub" x="466" y="108">内 卯丑亥 ｜ 外 酉未巳</text>
+
+    <rect class="cell" x="678" y="66" width="218" height="54" rx="10"/>
+    <text class="t" x="692" y="89">兑 ☱（金）· 阴逆</text>
+    <text class="sub" x="692" y="108">内 巳卯丑 ｜ 外 亥酉未</text>
+  </g>
+</svg>
