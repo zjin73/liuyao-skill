@@ -8,6 +8,7 @@
   <meta name="description" content="将六爻与外应文献整理为可检索、可解释、可复用的知识结构，并封装为 Agent Skill。">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/showcase.css">
 </head>
 <body class="showcase-page">
   <header class="site-header">
@@ -19,13 +20,15 @@
       <a href="#idea">理念</a>
       <a href="#method">方法</a>
       <a href="#work">工作</a>
+      <a class="nav-star" href="https://github.com/zjin73/liuyao-skill" target="_blank" rel="noopener">☆ Star</a>
       <a class="nav-reader" href="reader.html">开始阅读</a>
     </nav>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
+      <canvas id="heroFieldCanvas" aria-hidden="true"></canvas>
+      <div class="hero-copy" data-reveal>
         <p class="eyebrow">A STRUCTURED REASONING EXPERIMENT</p>
         <h1 id="hero-title">让古籍中的经验，<br>成为可追溯的推理。</h1>
         <p class="hero-lede">这不是一个把原书搬上网页的资料站，而是一项知识工程实验：从文献中提取理论、规则与术语，整理为人可以阅读、Agent 可以调用的结构。</p>
@@ -34,17 +37,32 @@
           <a class="button button-secondary" href="https://github.com/zjin73/liuyao-skill" target="_blank" rel="noopener">查看 GitHub</a>
         </div>
       </div>
-      <div class="hero-object" aria-hidden="true">
-        <div class="book-object">
-          <span class="book-kicker">LIUYAO</span>
-          <strong>理 · 法 · 象</strong>
-          <span class="book-caption">A knowledge system<br>for interpretable reasoning</span>
-          <div class="hexagram-mark"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero-object" data-reveal>
+        <div class="obsidian-stage" aria-label="知识推理动态舞台">
+          <div class="stage-bar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="stage-label">reasoning.pipeline</span>
+            <span class="stage-live"><i></i> LIVE</span>
+          </div>
+          <div class="stage-visual">
+            <canvas id="stageCanvas" aria-hidden="true"></canvas>
+            <div class="stage-center">
+              <span>LIUYAO</span>
+              <strong>理 · 法 · 象</strong>
+              <small>traceable reasoning</small>
+            </div>
+          </div>
+          <div class="stage-foot">
+            <span><i class="legend-source"></i>文献</span>
+            <span><i class="legend-rule"></i>规则</span>
+            <span><i class="legend-output"></i>解释</span>
+            <b id="stageState">STRUCTURING</b>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="idea" class="statement section-rule">
+    <section id="idea" class="statement section-rule" data-reveal>
       <p class="section-label">01 · 理念</p>
       <p class="statement-text">真正有价值的不是堆积更多案例，而是把散落在案例背后的<span>判断依据、适用边界与推理顺序</span>重新显露出来。</p>
     </section>
@@ -59,24 +77,24 @@
       </div>
 
       <div class="method-grid">
-        <article>
+        <article data-reveal>
           <span class="method-index">I</span>
           <h3>文献蒸馏</h3>
           <p>去除重复叙述和大段卦例，将原书整理为总纲、术语、公式、变化法则与分类占断。</p>
         </article>
-        <article>
+        <article data-reveal>
           <span class="method-index">II</span>
           <h3>规则对轨</h3>
           <p>区分事实输入、规则推演与解释输出，明确日月、动变、用神、冲合墓绝之间的先后关系。</p>
         </article>
-        <article>
+        <article data-reveal>
           <span class="method-index">III</span>
           <h3>Agent 封装</h3>
           <p>把知识转化为统一入口、路由规则与脚本，使模型按确定的流程工作，而非自由联想。</p>
         </article>
       </div>
 
-      <figure class="diagram-card">
+      <figure class="diagram-card" data-reveal>
         <img src="assets/figures/theory-pipeline.svg" alt="文献、知识层、推理层和解释输出之间的流程图">
         <figcaption>知识不是一次性答案，而是一条可以复查的推理链。</figcaption>
       </figure>
@@ -91,7 +109,7 @@
       </div>
 
       <div class="work-list">
-        <article class="work-row">
+        <article class="work-row" data-reveal>
           <span class="work-num">01</span>
           <div>
             <h3>理论电子书</h3>
@@ -99,7 +117,7 @@
           </div>
           <a href="reader.html">阅读 ↗</a>
         </article>
-        <article class="work-row">
+        <article class="work-row" data-reveal>
           <span class="work-num">02</span>
           <div>
             <h3>双知识体系</h3>
@@ -107,7 +125,7 @@
           </div>
           <a href="reader.html?doc=知识库%2F00_总纲与全书导览.md">浏览 ↗</a>
         </article>
-        <article class="work-row">
+        <article class="work-row" data-reveal>
           <span class="work-num">03</span>
           <div>
             <h3>可调用 Skill</h3>
@@ -118,7 +136,7 @@
       </div>
     </section>
 
-    <section class="principles section-rule">
+    <section class="principles section-rule" data-reveal>
       <p class="section-label">04 · 阅读原则</p>
       <div class="principle-layout">
         <h2>理论优先，<br>案例克制。</h2>
@@ -140,5 +158,6 @@
       <a href="https://github.com/zjin73/liuyao-skill" target="_blank" rel="noopener">GitHub</a>
     </div>
   </footer>
+  <script src="assets/js/showcase.js"></script>
 </body>
 </html>

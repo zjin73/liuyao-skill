@@ -1,7 +1,7 @@
 (function () {
   const CHAPTERS = [
     {
-      group: '六爻 · 理论卷',
+      group: '六爻理论',
       items: [
         { path: '六爻知识库/00_总纲与古今体系对照.md', title: '总纲与古今体系对照', sub: '阅读坐标与体系边界', summary: '从古典术语到现代规则结构，建立全书的阅读坐标。' },
         { path: '六爻知识库/01_公式化装卦与推演流水线.md', title: '公式化装卦与推演流水线', sub: '输入、排盘与七项对轨', summary: '把装卦和推演拆成可以逐项核验的工作流程。' },
@@ -12,12 +12,11 @@
       ]
     },
     {
-      group: '外应 · 理论卷',
+      group: '外应理论',
       items: [
         { path: '知识库/00_总纲与全书导览.md', title: '外应总纲与全书导览', sub: '体用逻辑与阅读路径', summary: '建立外应体系的基本概念、适用范围与阅读顺序。' },
         { path: '知识库/01_核心理论与心法体系.md', title: '核心理论与心法体系', sub: '理、象、动静与年命', summary: '把零散经验收束为稳定的理论原则和观察方法。' },
-        { path: '知识库/02_万物类象与规则辞典.md', title: '万物类象与规则辞典', sub: '类象关系与组合规则', summary: '以辞典方式查阅常见类象，并理解组合关系。' },
-        { path: '知识库/03_72案例索引与主题分类.md', title: '案例主题索引', sub: '仅作理论检索入口', summary: '案例仅作为理论出处与检索线索，不在阅读器中铺陈全部拆解。', excerpt: true }
+        { path: '知识库/02_万物类象与规则辞典.md', title: '万物类象与规则辞典', sub: '类象关系与组合规则', summary: '以辞典方式查阅常见类象，并理解组合关系。' }
       ]
     }
   ];
@@ -72,6 +71,27 @@
     return kept.join('\n');
   }
 
+  function prepareReadingMarkdown(markdown, item) {
+    let text = stripCaseHeavySections(markdown, item)
+      .replace(/<!--([\s\S]*?)-->/g, '')
+      .replace(/<a\s+[^>]*><\/a>/gi, '')
+      .replace(/```[\s\S]*?```/g, '')
+      .replace(/`([^`]+)`/g, '$1');
+
+    const lines = text.split('\n');
+    const result = [];
+    let skipTechnicalAppendix = false;
+    for (const line of lines) {
+      if (/^#{2,3}\s+.*(?:文件结构导航|仓库结构|脚本调用|代码示例|开发说明)/.test(line)) {
+        skipTechnicalAppendix = true;
+        continue;
+      }
+      if (skipTechnicalAppendix && /^#{1,2}\s+/.test(line)) skipTechnicalAppendix = false;
+      if (!skipTechnicalAppendix) result.push(line);
+    }
+    return result.join('\n').replace(/\n{3,}/g, '\n\n');
+  }
+
   async function openChapter(index, updateUrl) {
     if (index < 0 || index >= allItems.length) return;
     activeIndex = index;
@@ -79,7 +99,6 @@
     renderCatalog();
     closeCatalog();
 
-    el('readerSeries').textContent = item.group;
     el('readerDocTitle').textContent = item.title;
     el('readerSummary').textContent = item.summary;
     document.title = `${item.title} · LIUYAO`;
@@ -89,7 +108,7 @@
     try {
       const response = await fetch(encodePath(item.path), { cache: 'no-cache' });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const markdown = stripCaseHeavySections(await response.text(), item);
+      const markdown = prepareReadingMarkdown(await response.text(), item);
       content.innerHTML = window.LiuyaoMarkdown.renderMarkdown(markdown, item.path);
       content.querySelectorAll('a[data-reader-doc]').forEach((link) => {
         const target = link.getAttribute('data-reader-doc');

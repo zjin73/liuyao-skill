@@ -13,11 +13,15 @@
   <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
 
   <header class="reader-header">
-    <button id="catalogToggle" class="icon-button catalog-toggle" type="button" aria-label="打开目录" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="reader-home-actions">
+      <button id="catalogToggle" class="icon-button catalog-toggle" type="button" aria-label="打开目录" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="reader-home" href="index.html">← 主页</a>
+    </div>
     <a class="reader-brand" href="index.html">LIUYAO <small>阅读</small></a>
     <div class="reader-controls" aria-label="阅读设置">
+      <a class="reader-star" href="https://github.com/zjin73/liuyao-skill" target="_blank" rel="noopener">☆ Star</a>
       <button id="fontDecrease" class="text-control" type="button" aria-label="减小字号">A−</button>
       <button id="fontIncrease" class="text-control" type="button" aria-label="增大字号">A＋</button>
       <button id="themeToggle" class="icon-button theme-toggle" type="button" aria-label="切换明暗主题">◐</button>
@@ -35,7 +39,7 @@
         <input id="readerSearch" type="search" placeholder="搜索理论章节">
       </label>
       <nav id="readerCatalog" class="reader-catalog"></nav>
-      <div class="catalog-note">本阅读器聚焦理论内容，仅保留少量用于说明规则的案例节选。</div>
+      <div class="catalog-note">本阅读器只呈现经过整理的理论内容，不提供案例索引、原始文件或开发代码。</div>
     </aside>
 
     <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
@@ -43,7 +47,6 @@
     <main class="reader-main">
       <article class="book-page">
         <header class="chapter-header">
-          <p id="readerSeries" class="chapter-series">六爻 · 理论卷</p>
           <h1 id="readerDocTitle">总纲与古今体系对照</h1>
           <p id="readerSummary" class="chapter-summary">从古典术语到现代规则结构，建立全书的阅读坐标。</p>
           <div class="chapter-rule"><span></span></div>
